@@ -1,0 +1,1621 @@
+/* style.css */
+@import url("https://rsms.me/inter/inter.css");
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  display: flex; /* Use flexbox for layout */
+  background-color: hsl(
+    0,
+    0%,
+    100%
+  ); /* Light grey background for the main content area */
+}
+
+.sidebar {
+  width: 250px; /* Adjust as needed */
+  background-color: white(
+    98.51100000000001% 0 -0.00011
+  ); /* white background color for the sidebar */
+  color: white;
+  padding: 20px 0;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  height: flex; /* Full viewport height */
+  overflow-y: auto; /* Enable scrolling if content exceeds height */
+}
+
+.sidebar-header {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #fa9797; /* Separator line */
+  margin-bottom: 20px;
+}
+
+.utem-logo {
+  width: 200px; /* Adjust size */
+  height: 40px; /* Adjust size */
+  margin-bottom: 10px;
+}
+
+.utem-title {
+  font-size: 1em;
+  font-weight: bold;
+  color: #5c5f63; /* Lighter color for UTeM title */
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item {
+  margin-bottom: 5px;
+}
+
+.menu-item a {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: rgb(117, 113, 113);
+  text-decoration: none;
+  font-size: 1em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 5px; /* Slightly rounded corners */
+  margin: 0 10px; /* Margin to create space from sidebar edges */
+}
+
+.menu-item a:hover {
+  background-color: #e4546c; /* Darker background on hover */
+  color: hsl(0, 0%, 100%);
+}
+
+.menu-item i {
+  margin-right: 10px;
+  font-size: 1.2em; /* Adjust icon size */
+}
+
+/* Active state for the menu item */
+.menu-item.active a {
+  background-color: #f8d7da; /* Light red/pink background */
+  color: #721c24; /* Darker red text color */
+  font-weight: bold;
+  pointer-events: none; /* Disable click on active item if it's already the current page */
+}
+
+/* Header Page Section */
+.content-wrapper {
+  margin-right: 20px;
+  width: 100%;
+  padding: 0 20px; /* Add padding to the content */
+  box-sizing: border-box;
+
+  flex-grow: 1; /* This is important for the content to expand */
+}
+.main-content-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 0; /* Ensures it doesn't add extra margin */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; /* Stack sections vertically */
+  padding-top: 20px; /* Padding at the very top of the card */
+  width: 100%; /* Take full width of its parent (.content-wrapper's available space) */
+  max-width: 900%; /* This will make it take the full width of its container */
+}
+
+.header-section {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  margin-bottom: 25px;
+  border-top: 5px solid #cc0000; /* Top border with color */
+  display: flex; /* Use flexbox for layout within header */
+  flex-direction: column; /* Stack elements vertically by default */
+  position: relative;
+  width: 100%; /* Ensure header section also takes full width */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.header-section h1 {
+  font-size: 2.2em;
+  color: #333;
+  margin-bottom: 5px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.section-subtitle {
+  font-size: 14px; /* Smaller font size for subtitle */
+  color: #777; /* Softer color */
+  margin-top: 5px; /* Space between title and subtitle */
+  margin-bottom: 20px; /* Space between subtitle and profile summary */
+}
+
+/*Profile Section */
+
+.merchant-profile-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  width: 100%; /* Ensure it takes full width within its parent */
+  margin-bottom: 20px; /* Space before the form starts */
+  box-sizing: border-box; /* Include padding in width calculation */
+}
+
+.profile-image-large {
+  width: 80px; /* Larger size as per image */
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px; /* Remove previous margin */
+  border: 3px solid #f0f2f5; /* Light border around image */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.user-details-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.user-name-large {
+  font-size: 24px; /* Larger font size */
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px; /* Space between name and type */
+}
+
+.user-type-centered {
+  display: inline-block;
+  padding: 5px 15px; /* Adjusted padding */
+  border-radius: 20px; /* More rounded pill shape */
+  font-weight: 600;
+  color: white;
+  text-align: center;
+  background-color: #dc3545; /* Red as seen in other merchant tags */
+  font-size: 14px; /* Smaller font for the tag */
+}
+
+/* Profile Form Section */
+.profile-form {
+  background-color: #fff; /* White background for the form itself */
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 30px; /* Padding inside the form card */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 0; /* Remove extra margin-top */
+  box-sizing: border-box;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column; /* Ensure column direction */
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.form-row label {
+  font-weight: bold;
+  color: #555; /* Slightly softer color */
+  font-size: 15px; /* Adjusted font size */
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  padding: 12px; /* Increased padding */
+  font-size: 15px; /* Adjusted font size */
+  border: 1px solid #ddd; /* Softer border */
+  border-radius: 6px;
+  background-color: #f9f9f9; /* Light background for inputs */
+  width: 100%;
+  box-sizing: border-box; /* Crucial for full width */
+}
+
+.form-row textarea {
+  resize: vertical;
+  min-height: 100px; /* Increased min-height for address */
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px; /* Space above button */
+  padding-bottom: 20px; /* Add padding to the bottom of the main-content-card if buttons are at the bottom */
+}
+
+.submit-btn-profile {
+  padding: 12px 30px; /* Adjusted padding */
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: #007bff; /* Blue color as per image (Update button) */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn-profile:hover {
+  background-color: #0056b3;
+}
+
+/* Order History Specific Styles */
+.summary-cards {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  margin: 20px 0;
+  padding: 0 20px; /* Add padding to match main content card */
+  box-sizing: border-box;
+  width: 100%; /* Ensure it takes full width */
+}
+
+.summary-card {
+  background-color: #11468f;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  flex: 1; /* Allow cards to grow and shrink */
+  min-width: 150px; /* Minimum width for cards */
+  box-sizing: border-box;
+}
+
+.summary-card .card-title {
+  font-size: 1.5em;
+  color: #f1ecec;
+  margin-bottom: 10px;
+}
+
+.summary-card .card-value {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.section-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 30px;
+  margin: 20px; /* Add margin around each section card */
+  width: calc(100% - 40px); /* Adjust width for margin */
+  box-sizing: border-box;
+}
+
+.section-sub-title {
+  font-size: 1.5em;
+  color: #000000;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #676767;
+}
+
+.order-card {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background-color: #676767; /* Grey background for order cards */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.order-card.expanded {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.order-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.order-id-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #000000;
+}
+
+.order-id {
+  font-weight: bold;
+  color: #000000;
+}
+
+.status-tag {
+  padding: 5px 30px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  display: inline-block; /* Allows padding and border-radius to apply correctly */
+}
+
+.status-tag.delivered {
+  background-color: #34c759; /* Light green */
+  color: #000000; /* Dark green */
+  margin-left: 20px; /* Space between ID and status */
+}
+
+.status-tag.paid-out {
+  background-color: #8cbaf8; /* Light blue */
+  color: #000000; /* Dark blue */
+  margin-left: 20px; /* Space between ID and status */
+}
+
+.status-tag.out_for_delivery {
+  background-color: #6610f2; /* Bootstrap purple */
+  color: #fff;
+  margin-left: 20px;
+}
+
+.status-tag.cancelled {
+  background-color: #dc3545; /* Red */
+  color: #fff;
+  margin-left: 20px;
+}
+
+.status-tag.preparing {
+  background-color: #ffc107; /* Yellow/Orange */
+  color: #333;
+  margin-left: 20px;
+}
+
+.status-tag.processing {
+  background-color: #17a2b8; /* Teal/Blue */
+  color: #fff;
+  margin-left: 20px;
+}
+
+.order-time-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #000000;
+  font-size: 0.9em;
+}
+
+.dropdown-arrow {
+  font-size: 0.8em;
+  transition: transform 0.3s ease;
+}
+
+.order-card.expanded .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.order-details-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out;
+  padding: 0 20px;
+  background-color: #fff;
+}
+
+.order-details-content.active {
+  padding: 20px;
+}
+
+.order-details-content p {
+  margin: 5px 0;
+  color: #555;
+  font-size: 0.9em;
+}
+
+.order-details-content .detail-value {
+  font-weight: bold;
+  color: #333;
+}
+
+.order-items {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  border-top: 1px dashed #eee;
+  padding-top: 10px;
+}
+
+.order-items ul {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0;
+}
+
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.order-items .quantity {
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.order-items .item-desc {
+  flex-grow: 1;
+  margin-left: 10px;
+  color: #777;
+}
+
+.order-items .item-price {
+  font-weight: bold;
+  color: #333;
+}
+
+.total-price {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #000;
+  border-top: 1px dashed #eee;
+  padding-top: 10px;
+  margin-top: 15px;
+  text-align: right;
+}
+
+/* Store Profile Specific Styles (Merged from storeProfile.css) */
+.file-upload-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.file-upload-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.choose-file-btn {
+  background-color: #eee;
+  color: #333;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.no-file-chosen {
+  color: #888;
+  font-size: 14px;
+}
+
+.operation-hours-group {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  width: 100%; /* Ensure it takes full width within form-row */
+}
+
+.operation-hours-group select,
+.operation-hours-group input {
+  flex: 1; /* Distribute space evenly */
+}
+
+/* menu-items.css */
+/* Add-on Type Buttons */
+.addon-type-group {
+  margin-bottom: 15px;
+}
+
+.addon-options-container {
+  display: flex;
+  align-items: center; /* Align items vertically in the center */
+  gap: 10px; /* Space between buttons and dropdown */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.addon-buttons {
+  display: flex;
+  gap: 10px; /* Space between pill buttons */
+  flex-wrap: wrap; /* Allow buttons to wrap */
+}
+
+.addon-pill-btn {
+  background-color: #f0f2f5;
+  color: #555;
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 20px; /* Makes the button pill-shaped */
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease;
+  white-space: nowrap; /* Prevent text from wrapping inside the button */
+}
+
+.addon-pill-btn.active {
+  background-color: #dc3545; /* Red */
+  color: #fff;
+  border-color: #dc3545;
+}
+
+.addon-pill-btn:hover:not(.active) {
+  background-color: #e0e0e0;
+}
+
+.addon-dropdown {
+  flex-grow: 1; /* Allow dropdown to take up remaining space */
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 15px;
+  color: #333;
+  /* Remove background-image and appearance from here if you want a custom arrow from PHP side */
+  appearance: none; /* Remove default arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23666%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-6.5%200-12.3%203.4-15.6%208.7-3.3%205.3-3.6%2012.3-1%2017.9l131.8%20131.8c4.6%204.6%2010.6%207%2016.7%207s12.1-2.4%2016.7-7l131.8-131.8c3.6-3.6%205.4-8.1%205.4-13z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px top 50%;
+  background-size: 12px auto;
+  max-width: 200px; /* Limit dropdown width */
+}
+
+/* --- Current Menu Items Table Styling --- */
+
+.menu-items-table-wrapper {
+  overflow-x: auto; /* Enable horizontal scrolling for tables on small screens */
+  border: 1px solid #eee; /* Light border around the table wrapper */
+  border-radius: 8px;
+  overflow: hidden; /* Hide overflow for rounded corners */
+}
+
+.current-menu-items-section table {
+  width: 100%;
+  border-collapse: collapse; /* Collapse borders between cells */
+  margin-top: 0; /* Remove default table margin-top */
+}
+
+.current-menu-items-section th,
+.current-menu-items-section td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee; /* Separator lines for rows */
+  font-size: 14px;
+  vertical-align: middle; /* Align content vertically in middle */
+}
+
+.current-menu-items-section thead th {
+  background-color: #f8f8f8; /* Light background for header */
+  color: #555;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.current-menu-items-section tbody tr:last-child td {
+  border-bottom: none; /* No border for the last row */
+}
+
+/* Checkbox in table header and cells */
+.current-menu-items-section input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  accent-color: #dc3545; /* Red accent color for checkboxes */
+}
+
+/* Price cell styling (e.g., RM 5.00) */
+.item-price-cell {
+  white-space: nowrap; /* Prevent "RM 5.00" from breaking into multiple lines */
+}
+
+.price-prefix {
+  font-weight: bold;
+  color: #333;
+}
+
+.item-price {
+  color: #333;
+  font-weight: bold;
+}
+
+/* Image placeholder in table */
+.table-item-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  object-fit: cover; /* Cover the area, cropping if necessary */
+  display: block; /* Remove extra space below image */
+}
+
+/* Actions column buttons */
+.item-actions {
+  white-space: nowrap; /* Prevent buttons from wrapping */
+}
+
+.action-btn {
+  background-color: #007bff; /* Blue for Edit */
+  color: #fff;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-right: 5px; /* Space between buttons */
+  transition: background-color 0.2s ease;
+}
+
+.action-btn i {
+  margin-right: 5px;
+}
+
+.action-btn.edit-btn {
+  background-color: #007bff; /* Blue */
+}
+
+.action-btn.edit-btn:hover {
+  background-color: #0056b3; /* Darker blue */
+}
+
+.action-btn.delete-btn {
+  background-color: #dc3545; /* Red */
+}
+
+.action-btn.delete-btn:hover {
+  background-color: #c82333; /* Darker red */
+}
+
+/* Consolidated File Upload and Add Item Button Row */
+.action-row {
+  display: flex;
+  justify-content: left; /* Align items to the right */
+  align-items: left; /* Align items to the bottom */
+  margin-top: 20px;
+  gap: 20px; /* Space between file upload and button */
+}
+
+.file-upload-section-wrapper {
+  flex-grow: 1; /* Allow this section to take up available space */
+  max-width: 400px; /* Limit width to keep it neat */
+}
+
+.file-upload-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.add-item-btn {
+  /* Styles for the Add Item button */
+  width: auto; /* Allow button to size based on its content */
+  padding: 12px 30px; /* Maintain good padding */
+  font-size: 16px;
+  align-self: flex-start; /* Align button to the bottom right of the flex container */
+  margin-top: 0; /* Remove top margin as it's now aligned by flex */
+}
+
+/* Responsive Adjustments for menu-items specific elements */
+@media (max-width: 768px) {
+  .addon-options-container {
+    flex-direction: column; /* Stack buttons and dropdown vertically */
+    align-items: flex-start;
+    gap: 15px; /* Increase gap for vertical stacking */
+  }
+
+  .addon-buttons {
+    width: 100%; /* Full width for button container */
+    justify-content: flex-start; /* Align buttons to the start */
+  }
+
+  .addon-pill-btn {
+    flex-grow: 1; /* Allow buttons to grow to fill space */
+    text-align: center;
+    max-width: none; /* Remove max-width constraint */
+  }
+
+  .addon-dropdown {
+    width: 100%; /* Make dropdown full width */
+    max-width: none; /* Remove max-width constraint */
+  }
+
+  .action-row {
+    flex-direction: column; /* Stack file upload and button vertically */
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .file-upload-section-wrapper {
+    width: 100%; /* Full width for file upload */
+    margin-right: 0; /* Remove margin */
+    max-width: none; /* Remove max-width constraint */
+  }
+
+  .add-item-btn {
+    width: 100%; /* Full width for Add Item button */
+    align-self: flex-start; /* Align button to the left */
+  }
+
+  /* Table responsiveness */
+  .current-menu-items-section th,
+  .current-menu-items-section td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .table-item-image {
+    width: 40px;
+    height: 40px;
+  }
+
+  .action-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .current-menu-items-section th,
+  .current-menu-items-section td {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .table-item-image {
+    width: 30px;
+    height: 30px;
+  }
+
+  .action-btn {
+    padding: 4px 6px;
+    font-size: 9px;
+    margin-right: 3px;
+  }
+}
+
+/* Responsive Adjustments (Combined and adapted) */
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 0 15px; /* Less padding on smaller screens */
+  }
+
+  .header-section {
+    padding: 20px;
+  }
+
+  .header-section h1 {
+    font-size: 1.8em;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  .merchant-profile-details {
+    padding: 15px 0;
+  }
+
+  .profile-image-large {
+    width: 70px;
+    height: 70px;
+  }
+
+  .user-name-large {
+    font-size: 20px;
+  }
+
+  .user-type-centered {
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  .profile-form {
+    padding: 20px;
+  }
+
+  .form-row {
+    flex-direction: column; /* Stack label and input on top of each other */
+    gap: 8px; /* Less gap when stacked */
+  }
+
+  .form-row label {
+    font-size: 15px;
+    margin-bottom: 0; /* No bottom margin when stacked */
+  }
+
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .submit-btn-profile {
+    width: 100%; /* Full width button */
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  .summary-cards {
+    flex-direction: column; /* Stack cards vertically */
+    align-items: center;
+    padding: 0 15px;
+  }
+
+  .summary-card {
+    width: 100%; /* Full width for stacked cards */
+    margin-bottom: 15px; /* Space between stacked cards */
+  }
+
+  .section-card {
+    padding: 20px;
+    margin: 15px; /* Adjust margin for smaller screens */
+    width: calc(100% - 30px); /* Adjust width for new margin */
+  }
+
+  .section-sub-title {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+  }
+
+  .order-summary {
+    padding: 12px 15px;
+    flex-direction: column; /* Stack order ID/status and time/date */
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .order-time-date {
+    font-size: 0.8em;
+    width: 100%;
+    justify-content: flex-end; /* Push time/date to right within its new row */
+  }
+
+  .order-details-content {
+    padding: 0 15px;
+  }
+
+  .order-details-content.active {
+    padding: 12px 15px;
+  }
+
+  .order-details-content p,
+  .order-items li {
+    font-size: 0.85em;
+  }
+
+  .total-price {
+    font-size: 1em;
+  }
+
+  .file-upload-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .file-upload-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .operation-hours-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .operation-hours-group select,
+  .operation-hours-group input {
+    width: 100%; /* Full width for select/input when stacked */
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-wrapper {
+    padding: 0 10px;
+  }
+
+  .header-section {
+    padding: 15px;
+  }
+
+  .header-section h1 {
+    font-size: 1.5em;
+  }
+
+  .section-subtitle {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .profile-image-large {
+    width: 60px;
+    height: 60px;
+  }
+
+  .user-name-large {
+    font-size: 18px;
+  }
+
+  .user-type-centered {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+
+  .profile-form {
+    padding: 15px;
+  }
+
+  .form-row label {
+    font-size: 14px;
+  }
+
+  .form-row input,
+  .form-row select,
+  .form-row textarea {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .summary-card .card-title {
+    font-size: 14px;
+  }
+
+  .summary-card .card-value {
+    font-size: 24px;
+  }
+
+  .section-card {
+    padding: 15px;
+    margin: 10px;
+    width: calc(100% - 20px);
+  }
+
+  .section-sub-title {
+    font-size: 1.1em;
+  }
+
+  .current-items-table-container table {
+    font-size: 12px; /* Even smaller font for table on very small screens */
+  }
+  .current-items-table-container th,
+  .current-items-table-container td {
+    padding: 8px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Order Management Section */
+.order-management {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.order-management h3 {
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.status-filter-buttons {
+  display: flex;
+  flex-wrap: wrap; /* Allow buttons to wrap */
+  gap: 10px;
+}
+
+.filter-button {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: white;
+  color: #555;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.filter-button.active,
+.filter-button:hover {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* Order Categories and Tables */
+.order-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-category {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+  overflow: hidden; /* To contain rounded borders of table */
+}
+
+.order-category h3 {
+  background-color: #f8f9fa;
+  color: #333;
+  padding: 15px;
+  margin-top: 0;
+  margin-bottom: 0;
+  border-bottom: 1px solid #eee;
+  font-size: 20px;
+}
+
+.order-table-wrapper {
+  overflow-x: auto; /* Enable horizontal scrolling for small screens */
+}
+
+.order-category table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order-category th,
+.order-category td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.order-category th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+  color: #555;
+}
+
+.order-category tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: rgb(255, 255, 255);
+  font-size: 0.9em;
+  display: inline-block; /* Ensure it respects padding/margin correctly */
+}
+.status-new {
+  background-color: #ffc107;
+} /* Warning/Yellow */
+.status-preparing {
+  background-color: #007bff;
+} /* Primary/Blue */
+.status-ready {
+  background-color: #28a745;
+} /* Success/Green */
+.status-cancelled {
+  background-color: #dc3545;
+} /* Danger/Red */
+.status-delivered {
+  background-color: #6c757d;
+} /* Secondary/Grey */
+
+/* Responsive adjustments for orders page */
+@media (max-width: 768px) {
+  .status-filter-buttons {
+    flex-direction: column; /* Stack buttons vertically */
+  }
+
+  .filter-button {
+    width: 100%; /* Full width buttons */
+    box-sizing: border-box;
+  }
+
+  .order-category h3 {
+    font-size: 18px;
+    padding: 12px;
+  }
+
+  .order-category th,
+  .order-category td {
+    padding: 10px;
+    font-size: 0.9em;
+  }
+
+  .todays-stats .stats-chart-container {
+    height: 200px;
+    padding-left: 30px;
+  }
+
+  .todays-stats .y-axis-labels {
+    font-size: 10px;
+    width: 25px;
+  }
+
+  .todays-stats .bar {
+    width: 25px;
+    gap: 10px;
+  }
+
+  .todays-stats .bar-value,
+  .todays-stats .bar-label {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-management {
+    padding: 10px;
+  }
+
+  .order-management h3 {
+    font-size: 18px;
+  }
+
+  .filter-button {
+    font-size: 0.9em;
+    padding: 6px 10px;
+  }
+
+  .order-category h3 {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .order-category th,
+  .order-category td {
+    font-size: 0.8em;
+    padding: 8px;
+  }
+
+  .todays-stats .stats-chart-container {
+    padding-left: 20px;
+    height: 180px;
+  }
+
+  .todays-stats .y-axis-labels {
+    font-size: 9px;
+    width: 20px;
+  }
+
+  .todays-stats .bar {
+    width: 20px;
+  }
+
+  .todays-stats .bar-value,
+  .todays-stats .bar-label {
+    font-size: 10px;
+  }
+}
+
+/* earnings.css */
+
+/* Info Cards for Earning Reports */
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.info-card {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 20px;
+  flex: 1;
+  min-width: 250px; /* Minimum width for cards before wrapping */
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.info-card .card-icon-wrapper {
+  background-color: #e0f7fa; /* Light blue */
+  border-radius: 50%;
+  width: 50px; /* Consistent width for the circle */
+  height: 50px; /* Consistent height for the circle */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Clip image if it overflows the circular wrapper */
+  flex-shrink: 0; /* Prevent the wrapper from shrinking */
+}
+
+.card-image-icon {
+  width: 70%; /* Adjust image size to fit inside the circle, e.g., 70% of 50px */
+  height: 70%; /* Adjust image size to fit inside the circle */
+  object-fit: contain; /* Ensure the image scales down to fit without cropping */
+  display: block;
+  margin: auto;
+}
+
+.info-card.commission-card .card-icon-wrapper {
+  background-color: #ffe0b2; /* Light orange */
+}
+
+.info-card.net-earnings-card .card-icon-wrapper {
+  background-color: #dcedc8; /* Light green */
+}
+
+.info-card .card-content {
+  flex-grow: 1;
+}
+
+.info-card .card-title {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.info-card .card-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.info-card .card-change {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.info-card .card-change.positive {
+  color: #28a745; /* Green for positive change */
+}
+
+.info-card .card-change.negative {
+  color: #dc3545; /* Red for negative change */
+}
+
+/* New wrapper for available earnings and payout method */
+.payment-summary-wrapper {
+  background-color: #f5f5f5; /* Light grey background for the whole section */
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.available-earnings-summary {
+  display: flex;
+  align-items: baseline; /* Align text baselines */
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee; /* Separator line */
+  padding-bottom: 15px;
+}
+
+.available-earnings-summary .summary-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+}
+
+.available-earnings-summary .summary-amount {
+  font-size: 22px;
+  font-weight: bold;
+  color: #28a745; /* Green color for the amount */
+  margin-left: 10px; /* Space between title and amount */
+  flex-grow: 1; /* Allow amount to push to the right if needed */
+  text-align: left;
+}
+
+/* Payout Method Section */
+.payout-method-section {
+  background-color: #fff; /* White background for the nested payout section */
+  border: 1px solid #e0e0e0;
+  margin-top: 0; /* Remove top margin as it's now inside another section-card */
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px; /* Space between payout section and withdraw button */
+}
+
+.payout-method-section .section-sub-title {
+  font-size: 16px; /* Slightly smaller for nested title */
+  margin-bottom: 15px;
+  border-bottom: none; /* Remove border from sub-title inside this section */
+  padding-bottom: 0;
+}
+
+.payment-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #333;
+}
+
+.payment-option input[type="radio"] {
+  display: none;
+}
+
+.payment-option .custom-radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0; /* Prevent radio from shrinking */
+}
+
+.payment-option input[type="radio"]:checked + .custom-radio {
+  border-color: #34d399; /* Green border when checked */
+}
+
+.payment-option input[type="radio"]:checked + .custom-radio::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-color: #34d399; /* Green inner circle when checked */
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.payment-option .method-text {
+  flex-grow: 1; /* Allows the text to take up available space */
+}
+
+.payment-option .bank-dropdown {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  background-color: #fff;
+  margin-left: auto; /* Push dropdown to the right */
+  min-width: 120px; /* Ensure dropdown has a decent width */
+}
+
+.withdraw-button {
+  background-color: #34d399; /* Tailwind green-500 equivalent */
+  color: #fff;
+  padding: 12px 25px; /* Slightly larger padding for the button */
+  border: none;
+  border-radius: 5px;
+  font-size: 17px; /* Slightly larger font size */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: block; /* Make it a block element */
+  width: 100%; /* Make it full width */
+  box-sizing: border-box; /* Include padding and border in width */
+}
+
+.withdraw-button:hover {
+  background-color: #2fb185; /* Darker green on hover */
+}
+
+.sales-table-wrapper {
+  overflow-x: auto; /* Ensure table is scrollable on small screens */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th,
+table td {
+  border: 1px solid #eee;
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 14px;
+}
+
+table thead th {
+  background-color: #f2f2f2;
+  color: #333;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tbody tr:hover {
+  background-color: #f0f0f0;
+}
+
+.status-tag {
+  padding: 5px 30px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  display: inline-block; /* Allows padding and border-radius to apply correctly */
+}
+
+.status-tag.complete {
+  background-color: #34c759; /* Light green */
+  color: #000000; /* Dark green */
+  margin-left: 20px; /* Space between ID and status */
+}
+
+.status-tag.paid-out {
+  background-color: #8cbaf8; /* Light blue */
+  color: #000000; /* Dark blue */
+  margin-left: 20px; /* Space between ID and status */
+}
+
+.status-tag.out_for_delivery {
+  background-color: #6610f2; /* Bootstrap purple */
+  color: #fff;
+  margin-left: 20px;
+}
+
+.status-tag.cancelled {
+  background-color: #dc3545; /* Red */
+  color: #fff;
+  margin-left: 20px;
+}
+
+.status-tag.preparing {
+  background-color: #ffc107; /* Yellow/Orange */
+  color: #333;
+  margin-left: 20px;
+}
+
+.status-tag.processing {
+  background-color: #17a2b8; /* Teal/Blue */
+  color: #fff;
+  margin-left: 20px;
+}
+
+/* Responsive adjustments for earnings page specific elements */
+@media (max-width: 768px) {
+  .info-cards {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .info-card {
+    min-width: unset; /* Remove min-width for column layout */
+    width: 100%;
+  }
+
+  .info-card .card-value {
+    font-size: 20px;
+  }
+
+  .info-card .card-title,
+  .info-card .card-change {
+    font-size: 12px;
+  }
+
+  .payment-summary-wrapper {
+    padding: 15px;
+  }
+
+  .available-earnings-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .available-earnings-summary .summary-title {
+    font-size: 16px;
+  }
+
+  .available-earnings-summary .summary-amount {
+    font-size: 20px;
+    text-align: left;
+    width: 100%; /* Take full width on small screens */
+    margin-top: 5px;
+  }
+
+  .payout-method-section {
+    padding: 10px;
+  }
+
+  .payout-method-section .section-sub-title {
+    font-size: 14px;
+  }
+
+  .payment-option {
+    flex-wrap: wrap; /* Allow wrapping for long text + dropdown */
+    gap: 5px;
+  }
+
+  .payment-option .method-text {
+    width: 100%; /* Full width for method text */
+  }
+
+  .payment-option .bank-dropdown {
+    width: 100%; /* Full width for dropdown */
+    margin-left: 0;
+  }
+
+  .withdraw-button {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  table th,
+  table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-card {
+    padding: 15px;
+  }
+
+  .info-card .card-icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+
+  .info-card .card-value {
+    font-size: 18px;
+  }
+
+  .available-earnings-summary .summary-title {
+    font-size: 14px;
+  }
+
+  .available-earnings-summary .summary-amount {
+    font-size: 18px;
+  }
+
+  .payout-method-section .section-sub-title {
+    font-size: 12px;
+  }
+
+  .payment-option {
+    font-size: 13px;
+  }
+
+  .payment-option .bank-dropdown {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  table th,
+  table td {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .status-tag {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}

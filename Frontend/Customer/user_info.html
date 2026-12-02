@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Information</title>
+  <!-- Link to the user info specific CSS file -->
+  <!-- <link rel="stylesheet" href="style-user-info.css"> -->
+  <!-- Google Fonts links - consistent with other pages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Universal reset and default font for consistency */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* Body styling to center content and set text color */
+    body {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 0 10px;
+      color: white;
+      /* Default text color for the form */
+    }
+
+    /* CSS Variables for consistent color palette */
+    :root {
+      --red-main: #da1212;
+      --red-low: #ff3f3fb8;
+      --blue-main: #11468f;
+      --blue-low: #306abd;
+      --black: #000000;
+      --grey: #454343;
+      --white: #fff;
+      --off-white: #f5f5f5;
+    }
+
+    /* Background image using a pseudo-element for depth */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url("../../Assets/images/hero-section.jpg"), #000;
+      /* Uses the same background image */
+      background-position: center;
+      background-size: cover;
+      z-index: -1;
+      /* Pushes the background behind other content */
+    }
+
+    /* Logo positioning and styling - identical to other pages */
+    .logo {
+      position: absolute;
+      top: 50px;
+      left: 60px;
+      width: 190px;
+      height: 65px;
+      border-radius: 8px;
+      background-color: var(--white);
+      overflow: hidden;
+      padding-top: 10px;
+    }
+
+    /* Wrapper for the form content, with blur effect */
+    .wrapper {
+      width: 490px;
+      /* Consistent width */
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #ffffff80;
+      /* Semi-transparent white border */
+      backdrop-filter: blur(18px);
+      /* Frosted glass effect */
+    }
+
+    /* Form layout using flexbox for a column arrangement */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Heading style for "Tell Us About Yourself" */
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    /* Styling for the tagline span */
+    span {
+      margin-bottom: 15px;
+    }
+
+    /* Container for input fields, with relative positioning for labels */
+    .input-field {
+      position: relative;
+      border-bottom: 2px solid #ccc;
+      /* Underline effect */
+      margin: 15px 0;
+    }
+
+    /* Styling for floating labels */
+    .input-field label {
+      position: absolute;
+      color: #fff;
+      top: 50%;
+      left: 0%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+      /* Allows clicks to pass through to input */
+      transition: 0.15s ease;
+      /* Smooth transition for label movement */
+    }
+
+    /* Styling for input elements */
+    .input-field input {
+      width: 100%;
+      height: 40px;
+      /* Ensures consistent input field height */
+      color: #fff;
+      background: transparent;
+      border: none;
+      outline: none;
+      /* Removes default focus outline */
+      font-size: 16px;
+      /* Adjusted padding for better label-text clearance */
+      padding: 12px 0 8px 0;
+      /* top right bottom left */
+    }
+
+    /* Floating label animation when input is focused or has content */
+    .input-field input:focus~label,
+    .input-field input:not(:placeholder-shown)~label {
+      font-size: 0.8rem;
+      /* Adjusted top and transform to ensure label is well above the input */
+      top: -5px;
+      /* Moves it above the top edge of the input-field div */
+      transform: translateY(-100%);
+      /* Ensures it moves further up relative to its new position */
+    }
+
+    /* Button styling for "Save Information" */
+    button {
+      background: #fff;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      /* Transparent border for hover effect */
+      transition: 0.3s ease;
+      /* Smooth transition for button states */
+      margin-top: 20px;
+      /* Added margin to separate from input fields */
+    }
+
+    button:hover {
+      background: transparent;
+      /* Background becomes transparent on hover */
+      color: #fff;
+      border: 2px solid #fff;
+      /* White border appears on hover */
+    }
+
+    /* Style for messages */
+    #message {
+      color: yellow;
+      /* Default for messages, change to red for errors, green for success */
+      margin-top: 10px;
+      font-size: 0.9em;
+      text-align: center;
+      min-height: 20px;
+      /* Reserve space to prevent layout shifts */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Logo section - identical to other pages -->
+  <div class="logo">
+    <a href="../index.html"><img src="../../Assets/icons/Logo.svg" alt="logo" width="200px"></a>
+  </div>
+
+  <!-- Wrapper for the user information form -->
+  <div class="wrapper">
+    <form id="userInfoForm">
+      <h2>Tell Us About Yourself</h2>
+      <span>Just a few more details to complete your profile for UTeM Night Market.</span>
+
+      <!-- Message display area -->
+      <div id="message"></div>
+
+      <!-- Input field for Phone Number - Added placeholder="" -->
+      <div class="input-field">
+        <input type="tel" id="phoneNumber" pattern="[0-9]{10,11}" required placeholder="">
+        <label for="phoneNumber">Enter your phone number (e.g., 012-3456789)</label>
+      </div>
+
+      <!-- Input field for Street Address - Added placeholder="" -->
+      <div class="input-field">
+        <input type="text" id="streetAddress" required placeholder="">
+        <label for="streetAddress">Street Address</label>
+      </div>
+
+      <!-- Input field for City - Added placeholder="" -->
+      <div class="input-field">
+        <input type="text" id="city" required placeholder="">
+        <label for="city">City</label>
+      </div>
+
+      <!-- Input field for State - Added placeholder="" -->
+      <div class="input-field">
+        <input type="text" id="state" required placeholder="">
+        <label for="state">State</label>
+      </div>
+
+      <!-- Input field for Postal Code - Added placeholder="" -->
+      <div class="input-field">
+        <input type="text" id="postalCode" pattern="[0-9]{5}" required placeholder="">
+        <label for="postalCode">Postal Code</label>
+      </div>
+
+      <!-- Save Information button -->
+      <button type="submit">Save Information</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const userId = sessionStorage.getItem('user_id');
+      const userEmail = sessionStorage.getItem('user_email');
+      const messageDiv = document.getElementById('message');
+
+      // Redirect if no user_id is found (meaning user didn't register or log in properly)
+      if (!userId) {
+        messageDiv.textContent = 'Please register or log in first.';
+        messageDiv.style.color = 'red';
+        setTimeout(() => {
+          window.location.href = '../login.html'; // Redirect to login
+        }, 2000);
+        return;
+      }
+
+      document.getElementById('userInfoForm').addEventListener('submit', async function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        const phoneNumber = document.getElementById('phoneNumber').value.trim();
+        const streetAddress = document.getElementById('streetAddress').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const state = document.getElementById('state').value.trim();
+        const postalCode = document.getElementById('postalCode').value.trim();
+
+        // Clear previous messages
+        messageDiv.textContent = '';
+        messageDiv.style.color = 'yellow'; // Default color
+
+        // --- Client-side Validation ---
+        if (!phoneNumber || !streetAddress || !city || !state || !postalCode) {
+          messageDiv.textContent = 'Please fill in all fields.';
+          messageDiv.style.color = 'red';
+          return;
+        }
+        const phonePattern = /^[0-9]{10,11}$/;
+        if (!phonePattern.test(phoneNumber)) {
+          messageDiv.textContent = 'Invalid phone number format. Please enter 10 or 11 digits (e.g., 0123456789).';
+          messageDiv.style.color = 'red';
+          return;
+        }
+        // Postal code pattern check (already in HTML, but good to have JS fallback)
+        const postalPattern = /^[0-9]{5}$/;
+        if (!postalPattern.test(postalCode)) {
+          messageDiv.textContent = 'Invalid postal code format. Must be 5 digits.';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+        // --- Send data to backend ---
+        try {
+          const response = await fetch('../../backend/user_info.php', { // Adjust path
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              userId: userId, // Pass the user ID from sessionStorage
+              phoneNumber: phoneNumber,
+              streetAddress: streetAddress,
+              city: city,
+              state: state,
+              postalCode: postalCode
+            })
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            // Save user info for dashboard use
+            localStorage.setItem('user_id', userId);
+            localStorage.setItem('user_name', result.user_name); // if returned by backend
+            localStorage.setItem('user_email', userEmail);
+
+            // Redirect to dashboard
+            setTimeout(() => {
+              window.location.href = '../login.html'; // Redirect to login page
+            }, 1500);
+
+          } else {
+            messageDiv.textContent = result.message || 'Saving information failed. Please try again.';
+            messageDiv.style.color = 'red';
+          }
+        } catch (error) {
+          console.error('Error saving user info:', error);
+          messageDiv.textContent = 'An unexpected error occurred. Please try again later.';
+          messageDiv.style.color = 'red';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

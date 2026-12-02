@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rider Information</title>
+  <!-- Link to the rider info specific CSS file -->
+
+  <!-- Google Fonts links - consistent with other pages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Universal reset and default font for consistency */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* Body styling to center content and set text color */
+    body {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px 10px;
+      /* Increased vertical padding to create top and bottom gap */
+      color: white;
+      /* Default text color for the form */
+    }
+
+    /* CSS Variables for consistent color palette */
+    :root {
+      --red-main: #da1212;
+      --red-low: #ff3f3fb8;
+      --blue-main: #11468f;
+      --blue-low: #306abd;
+      --black: #000000;
+      --grey: #454343;
+      --white: #fff;
+      --off-white: #f5f5f5;
+    }
+
+    /* Background image using a pseudo-element for depth */
+    body::before {
+      content: "";
+      position: fixed;
+      /* Ensures background covers entire screen on scroll */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("../../Assets/images/hero-section.jpg"), #000;
+      /* Uses the same background image */
+      background-position: center;
+      background-size: cover;
+      z-index: -1;
+      /* Pushes the background behind other content */
+    }
+
+    /* Logo positioning and styling - now fixed to the viewport */
+    .logo {
+      position: fixed;
+      top: 50px;
+      left: 60px;
+      width: 190px;
+      height: 65px;
+      border-radius: 8px;
+      background-color: var(--white);
+      overflow: hidden;
+      padding-top: 10px;
+    }
+
+    /* Wrapper for the form content, with blur effect */
+    .wrapper {
+      width: 490px;
+      /* Consistent width */
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #ffffff80;
+      /* Semi-transparent white border */
+      backdrop-filter: blur(18px);
+      /* Frosted glass effect */
+      /* Add max-height and overflow-y for internal scrolling if content is too long */
+      max-height: 90vh;
+      /* Limits wrapper height to ensure top/bottom padding of body is visible */
+      overflow-y: auto;
+      /* Adds scrollbar if content exceeds max-height */
+    }
+
+    /* Scrollbar styling for the wrapper */
+    .wrapper::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .wrapper::-webkit-scrollbar-track {
+      background: #ffffff30;
+      /* Light transparent track */
+      border-radius: 10px;
+    }
+
+    .wrapper::-webkit-scrollbar-thumb {
+      background: #ffffff80;
+      /* Semi-transparent white thumb */
+      border-radius: 10px;
+    }
+
+    .wrapper::-webkit-scrollbar-thumb:hover {
+      background: #fff;
+      /* Solid white on hover */
+    }
+
+    /* Form layout using flexbox for a column arrangement */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Heading style for "Tell Us About Yourself (Rider)" */
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    /* Styling for the tagline span */
+    span {
+      margin-bottom: 15px;
+    }
+
+    /* Container for standard input fields and select, with relative positioning for labels */
+    .input-field {
+      position: relative;
+      border-bottom: 2px solid #ccc;
+      /* Underline effect */
+      margin: 15px 0;
+    }
+
+    /* Styling for floating labels */
+    .input-field label {
+      position: absolute;
+      color: #fff;
+      top: 50%;
+      left: 0%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+      /* Allows clicks to pass through to input */
+      transition: 0.15s ease;
+      /* Smooth transition for label movement */
+      background: transparent;
+      /* Ensures no background interferes with blur effect */
+      padding: 0 2px;
+      /* Small horizontal padding to ensure label isn't cut by border */
+    }
+
+    /* Styling for input and select elements */
+    .input-field input,
+    .input-field select {
+      width: 100%;
+      height: 40px;
+      /* Ensures consistent field height */
+      color: #fff;
+      background: transparent;
+      border: none;
+      outline: none;
+      /* Removes default focus outline */
+      font-size: 16px;
+      padding: 12px 0 8px 0;
+      /* Adjusted padding for better label-text clearance */
+      -webkit-appearance: none;
+      /* Remove default select styling for consistency */
+      -moz-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    /* Styling for select dropdown arrow */
+    .input-field.select-field::after {
+      content: "▼";
+      /* Custom dropdown arrow */
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 0.8em;
+      pointer-events: none;
+      /* Allows clicks to pass through to select */
+    }
+
+    /* Styling for options within select (to make them visible against dark background) */
+    .input-field select option {
+      background-color: var(--black);
+      /* Dark background for options */
+      color: var(--white);
+      /* White text for options */
+    }
+
+    /* Floating label animation when input/select is focused or has content */
+    .input-field input:focus~label,
+    .input-field input:not(:placeholder-shown)~label,
+    .input-field select:focus~label,
+    .input-field select:valid~label,
+    /* :valid for select can indicate selection made */
+    .input-field select:not([value=""])~label {
+      /* Ensures label floats if any option is selected, even default empty */
+      font-size: 0.8rem;
+      top: -5px;
+      /* Moves it above the top edge of the input-field div */
+      transform: translateY(-100%);
+      /* Ensures it moves further up relative to its new position */
+      background: rgba(0,
+          0,
+          0,
+          0.7);
+      /* Slightly darken background behind floated label for contrast */
+      padding: 2px 5px;
+      /* Padding for the label itself when floated */
+      border-radius: 3px;
+      /* Slightly rounded background for label */
+    }
+
+    /* Styling for conditional fields (initially hidden by JS) */
+    .conditional-field {
+      display: none;
+      /* Hidden by default, JavaScript will toggle visibility */
+    }
+
+    /* Button styling for "Complete Rider Registration" */
+    button {
+      background: #fff;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      /* Transparent border for hover effect */
+      transition: 0.3s ease;
+      /* Smooth transition for button states */
+      margin-top: 20px;
+      /* Added margin to separate from input fields */
+    }
+
+    button:hover {
+      background: transparent;
+      /* Background becomes transparent on hover */
+      color: #fff;
+      border: 2px solid #fff;
+      /* White border appears on hover */
+    }
+
+    /* Style for messages */
+    #message {
+      color: yellow;
+      /* Default for messages, change to red for errors, green for success */
+      margin-top: 10px;
+      font-size: 0.9em;
+      text-align: center;
+      min-height: 20px;
+      /* Reserve space to prevent layout shifts */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Logo section - identical to other pages -->
+  <div class="logo">
+    <a href="../index.html"><img src="../../Assets/icons/Logo.svg" alt="logo" width="200px"></a>
+  </div>
+
+  <!-- Wrapper for the rider information form -->
+  <div class="wrapper">
+    <form id="riderInfoForm">
+      <h2>Tell Us About Yourself (Rider)</h2>
+      <span>Provide details about you and your vehicle for deliveries.</span>
+
+      <!-- Message display area -->
+      <div id="message"></div>
+
+      <!-- Input field for Owner Name -->
+      <div class="input-field">
+        <input type="text" id="riderOwnerName" required placeholder="">
+        <label for="riderOwnerName">Your Full Name</label>
+      </div>
+
+      <!-- Input field for Phone Number -->
+      <div class="input-field">
+        <input type="tel" id="riderPhoneNumber" pattern="[0-9]{10,11}" required placeholder="">
+        <label for="riderPhoneNumber">Phone Number (e.g., 0123456789)</label>
+      </div>
+
+      <!-- Select field for Vehicle Type -->
+      <div class="input-field select-field">
+        <select id="vehicleType" required value="">
+          <option value="" disabled selected></option>
+          <option value="walk">Walk</option>
+          <option value="motorcycle">Motorcycle</option>
+          <option value="car">Car</option>
+        </select>
+        <label for="vehicleType">Vehicle Type</label>
+      </div>
+
+      <!-- Conditional field for Driving License -->
+      <div class="input-field conditional-field" id="drivingLicenseField">
+        <input type="text" id="drivingLicense" placeholder="">
+        <label for="drivingLicense">Driving License Number</label>
+      </div>
+
+      <!-- Conditional field for Number Plate -->
+      <div class="input-field conditional-field" id="numberPlateField">
+        <input type="text" id="numberPlate" placeholder="">
+        <label for="numberPlate">Vehicle Number Plate</label>
+      </div>
+
+      <!-- Complete Registration button -->
+      <button type="submit">Complete Rider Registration</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const userId = sessionStorage.getItem('user_id');
+      const messageDiv = document.getElementById('message');
+      const riderInfoForm = document.getElementById('riderInfoForm');
+
+      const vehicleTypeSelect = document.getElementById('vehicleType');
+      const drivingLicenseField = document.getElementById('drivingLicenseField');
+      const drivingLicenseInput = document.getElementById('drivingLicense');
+      const numberPlateField = document.getElementById('numberPlateField');
+      const numberPlateInput = document.getElementById('numberPlate');
+
+      // --- Redirect if no user_id is found (meaning rider didn't register properly) ---
+      if (!userId) {
+        messageDiv.textContent = 'Please register as a rider first.';
+        messageDiv.style.color = 'red';
+        setTimeout(() => {
+          // CORRECTED PATH: Redirect back to the rider registration page in the same directory
+          window.location.href = 'rider-register.html';
+        }, 2000);
+        return;
+      }
+
+      function toggleVehicleFields() {
+        const selectedValue = vehicleTypeSelect.value;
+        console.log("Selected vehicle type:", selectedValue); // Debugging
+
+        if (selectedValue === 'motorcycle' || selectedValue === 'car') {
+          drivingLicenseField.style.display = 'block';
+          drivingLicenseInput.setAttribute('required', 'required');
+          numberPlateField.style.display = 'block';
+          numberPlateInput.setAttribute('required', 'required');
+        } else {
+          drivingLicenseField.style.display = 'none';
+          drivingLicenseInput.removeAttribute('required');
+          drivingLicenseInput.value = ''; // Clear value
+          numberPlateField.style.display = 'none';
+          numberPlateInput.removeAttribute('required');
+          numberPlateInput.value = ''; // Clear value
+        }
+        // Manually trigger input events to update floating labels if fields are cleared/hidden
+        drivingLicenseInput.dispatchEvent(new Event('input', { bubbles: true }));
+        numberPlateInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+
+      // Initial call to set correct state on page load
+      toggleVehicleFields();
+
+      // Listen for changes on the vehicle type select
+      vehicleTypeSelect.addEventListener('change', toggleVehicleFields);
+
+
+      // Add input event listeners to all inputs for floating label behavior
+      document.querySelectorAll('.input-field input, .input-field select').forEach(input => {
+        input.addEventListener('input', function () {
+          const label = this.nextElementSibling; // Assuming label is sibling
+          if (label && label.tagName === 'LABEL') {
+            // Check if input has value or is focused
+            if (this.value !== '' || this.matches(':focus')) {
+              // Apply floated label styles
+              label.style.top = '-5px';
+              label.style.transform = 'translateY(-200%)';
+              label.style.fontSize = '0.8rem';
+              label.style.background = 'rgba(0, 0, 0, 0.7)';
+              label.style.padding = '2px 5px';
+              label.style.borderRadius = '3px';
+            } else {
+              // Reset to default label styles
+              label.style.top = '50%';
+              label.style.transform = 'translateY(-50%)';
+              label.style.fontSize = '16px';
+              label.style.background = 'transparent';
+              label.style.padding = '0 2px';
+              label.style.borderRadius = '0';
+            }
+          }
+        });
+        // Trigger initial input event to handle autofilled values on page load
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+
+      // --- Form Submission Handler ---
+      riderInfoForm.addEventListener('submit', async function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Get all form values
+        const ownerName = document.getElementById('riderOwnerName').value.trim();
+        const phoneNumber = document.getElementById('riderPhoneNumber').value.trim();
+        const vehicleType = document.getElementById('vehicleType').value;
+        const drivingLicense = document.getElementById('drivingLicense').value.trim();
+        const numberPlate = document.getElementById('numberPlate').value.trim();
+
+        // Clear previous messages
+        messageDiv.textContent = '';
+        messageDiv.style.color = 'yellow'; // Default color
+
+        // --- Client-side Validation ---
+        if (!ownerName || !phoneNumber || !vehicleType) {
+          messageDiv.textContent = 'Please fill in all required fields.';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+        const phonePattern = /^[0-9]{10,11}$/; // For 10 or 11 digits
+        if (!phonePattern.test(phoneNumber)) {
+          messageDiv.textContent = 'Invalid phone number format. Please enter 10 or 11 digits (e.g., 0123456789).';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+        if ((vehicleType === 'motorcycle' || vehicleType === 'car')) {
+          if (!drivingLicense) {
+            messageDiv.textContent = 'Driving License is required for ' + vehicleType + '.';
+            messageDiv.style.color = 'red';
+            return;
+          }
+          if (!numberPlate) {
+            messageDiv.textContent = 'Vehicle Number Plate is required for ' + vehicleType + '.';
+            messageDiv.style.color = 'red';
+            return;
+          }
+        }
+
+        // Create FormData object to send data
+        const formData = new FormData();
+        formData.append('userId', userId);
+        formData.append('ownerName', ownerName);
+        formData.append('phoneNumber', phoneNumber);
+        formData.append('vehicleType', vehicleType);
+
+        if (drivingLicense) formData.append('drivingLicense', drivingLicense);
+        if (numberPlate) formData.append('numberPlate', numberPlate);
+
+        // --- Send data to backend ---
+        try {
+          // Path from Frontend/Rider/rider-info.html to backend/rider_info.php
+          const response = await fetch('../../backend/rider_info.php', {
+            method: 'POST',
+            body: formData
+          });
+
+          const result = await response.json();
+          console.log("Backend response:", result); // Debugging
+
+          if (response.ok && result.success) { // Check response.ok for 2xx status codes
+            messageDiv.textContent = result.message;
+            messageDiv.style.color = 'lightgreen';
+
+            // Clear relevant sessionStorage items after successful info saving
+            sessionStorage.removeItem('user_id');
+            sessionStorage.removeItem('user_role');
+
+            // Redirect to main-dashboard.html after a short delay
+            setTimeout(() => {
+              window.location.href = '../login.html'; // Adjust path as needed
+            }, 1500);
+
+          } else {
+            // Handle non-2xx responses (e.g., 400, 409, 500)
+            messageDiv.textContent = result.message || `Saving information failed with status: ${response.status}. Please try again.`;
+            messageDiv.style.color = 'red';
+          }
+        } catch (error) {
+          console.error('Error during rider info submission:', error);
+          messageDiv.textContent = 'An unexpected network error occurred. Please check your server and connection.';
+          messageDiv.style.color = 'red';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

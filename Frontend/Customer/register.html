@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Form</title>
+  <!-- Link to the register-specific CSS file -->
+  <!-- <link rel="stylesheet" href="style-register.css"> -->
+  <!-- Google Fonts links - same as login page for consistent typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Universal reset and default font for consistency */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* Body styling to center content and set text color */
+    body {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 0 10px;
+      color: white;
+      /* Default text color for the form */
+    }
+
+    /* CSS Variables for consistent color palette */
+    :root {
+      --red-main: #da1212;
+      --red-low: #ff3f3fb8;
+      --blue-main: #11468f;
+      --blue-low: #306abd;
+      --black: #000000;
+      --grey: #454343;
+      --white: #fff;
+      --off-white: #f5f5f5;
+    }
+
+    /* Background image using a pseudo-element for depth */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url("../../Assets/images/hero-section.jpg"), #000;
+      /* Uses the same background image */
+      background-position: center;
+      background-size: cover;
+      z-index: -1;
+      /* Pushes the background behind other content */
+    }
+
+    /* Logo positioning and styling - identical to login page */
+    .logo {
+      position: absolute;
+      top: 50px;
+      left: 60px;
+      width: 190px;
+      height: 65px;
+      border-radius: 8px;
+      background-color: var(--white);
+      overflow: hidden;
+      padding-top: 10px;
+    }
+
+    /* Wrapper for the form content, with blur effect */
+    .wrapper {
+      width: 490px;
+      /* Consistent width */
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #ffffff80;
+      /* Semi-transparent white border */
+      backdrop-filter: blur(18px);
+      /* Frosted glass effect */
+    }
+
+    /* Form layout using flexbox for a column arrangement */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Heading style for "Create Account" */
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    /* Styling for the tagline span */
+    span {
+      margin-bottom: 15px;
+    }
+
+    /* Container for input fields, with relative positioning for labels */
+    .input-field {
+      position: relative;
+      border-bottom: 2px solid #ccc;
+      /* Underline effect */
+      margin: 15px 0;
+    }
+
+    /* Styling for floating labels */
+    .input-field label {
+      position: absolute;
+      color: #fff;
+      top: 50%;
+      left: 0%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+      /* Allows clicks to pass through to input */
+      transition: 0.15s ease;
+      /* Smooth transition for label movement */
+    }
+
+    /* Styling for input elements */
+    .input-field input {
+      width: 100%;
+      height: 40px;
+      /* Adjusted to fixed pixel height for better control */
+      color: #fff;
+      background: transparent;
+      border: none;
+      outline: none;
+      /* Removes default focus outline */
+      font-size: 16px;
+      padding-bottom: 8px;
+      /* Add some padding to prevent text touching the bottom border */
+    }
+
+    /* Floating label animation when input is focused or has content */
+    .input-field input:focus~label,
+    .input-field input:valid~label {
+      font-size: 0.8rem;
+      top: 10px;
+      transform: translateY(-200%);
+      /* Moves label up and shrinks it */
+    }
+
+    /* Styling for the "Terms & Conditions" checkbox section */
+    .terms {
+      display: flex;
+      align-items: center;
+      margin: 25px 0 35px 0;
+      /* Adjust margin as needed */
+      color: #fff;
+    }
+
+    .terms label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      /* Indicate it's clickable */
+    }
+
+    .terms label p {
+      margin-left: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Styling for the checkbox itself */
+    #terms {
+      accent-color: #fff;
+      /* Changes the checkbox color */
+    }
+
+    /* Link styling within the wrapper (e.g., Terms & Conditions link) */
+    .wrapper a {
+      color: #efefef;
+      /* Light grey color for links */
+      text-decoration: underline;
+      font-size: 0.8rem;
+    }
+
+    /* Button styling for "Register" */
+    button {
+      background: #fff;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      /* Transparent border for hover effect */
+      transition: 0.3s ease;
+      /* Smooth transition for button states */
+    }
+
+    button:hover {
+      background: transparent;
+      /* Background becomes transparent on hover */
+      color: #fff;
+      border: 2px solid #fff;
+      /* White border appears on hover */
+    }
+
+    /* Styling for the "Already have an account?" link */
+    .login-link {
+      text-align: center;
+      margin-top: 30px;
+      color: #fff;
+    }
+
+    /* Ensure the link inside login-link div is styled similarly to other links in wrapper */
+    .login-link a {
+      color: #efefef;
+      text-decoration: underline;
+      font-size: 0.8rem;
+    }
+
+    /* Style for messages */
+    #message {
+      color: yellow;
+      /* Default for messages, change to red for errors, green for success */
+      margin-top: 10px;
+      font-size: 0.9em;
+      text-align: center;
+      min-height: 20px;
+      /* Reserve space to prevent layout shifts */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Logo section - identical to the login page -->
+  <div class="logo">
+    <a href="../index.html"><img src="../../Assets/icons/Logo.svg" alt="logo" width="200px"></a>
+  </div>
+
+  <!-- Wrapper for the registration form -->
+  <div class="wrapper">
+    <form id="registerForm">
+      <h2>Create Account</h2>
+      <span>Sign up to get started!</span>
+
+      <!-- Message display area -->
+      <div id="message"></div>
+
+      <!-- Input field for Full Name -->
+      <div class="input-field">
+        <input type="text" id="fullName" required>
+        <label for="fullName">Enter your full name</label>
+      </div>
+
+      <!-- Input field for Email -->
+      <div class="input-field">
+        <input type="email" id="email" required>
+        <label for="email">Enter your email</label>
+      </div>
+
+      <!-- Input field for Password -->
+      <div class="input-field">
+        <input type="password" id="password" required>
+        <label for="password">Enter your password</label>
+      </div>
+
+      <!-- Input field for Confirm Password -->
+      <div class="input-field">
+        <input type="password" id="confirmPassword" required>
+        <label for="confirmPassword">Confirm your password</label>
+      </div>
+
+      <!-- Terms and Conditions checkbox -->
+      <div class="terms">
+        <label for="terms">
+          <input type="checkbox" id="terms" required>
+          <p>I agree to the <a href="../terms-and-conditioins.html">Terms & Conditions</a></p>
+        </label>
+      </div>
+
+      <!-- Register button -->
+      <button type="submit">Register</button>
+
+      <!-- Link to login page -->
+      <div class="login-link">
+        <p>Already have an account?
+          <a href="../login.html">Log In</a>
+        </p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async function (event) {
+      event.preventDefault(); // Prevent default form submission
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const termsAccepted = document.getElementById('terms').checked;
+      const messageDiv = document.getElementById('message');
+
+      // Clear previous messages
+      messageDiv.textContent = '';
+      messageDiv.style.color = 'yellow'; // Default color
+
+      // --- Client-side Validation ---
+      if (!fullName || !email || !password || !confirmPassword) {
+        messageDiv.textContent = 'Please fill in all fields.';
+        messageDiv.style.color = 'red';
+        return;
+      }
+
+      if (password.length < 6) {
+        messageDiv.textContent = 'Password must be at least 6 characters long.';
+        messageDiv.style.color = 'red';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        messageDiv.textContent = 'Passwords do not match.';
+        messageDiv.style.color = 'red';
+        return;
+      }
+
+      if (!termsAccepted) {
+        messageDiv.textContent = 'You must agree to the Terms & Conditions.';
+        messageDiv.style.color = 'red';
+        return;
+      }
+
+      // --- Send data to backend ---
+      try {
+        const response = await fetch('../../backend/register.php', { // Adjust path if your backend is not directly under /backend/
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name: fullName,
+            email: email,
+            password: password
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          messageDiv.textContent = result.message;
+          messageDiv.style.color = 'lightgreen';
+
+          // Store user_id and user_email in sessionStorage for user-info.html
+          sessionStorage.setItem('user_id', result.user_id);
+          sessionStorage.setItem('user_email', email); // Store email too, just in case needed
+
+          // Redirect to user-info.html after a short delay
+          setTimeout(() => {
+            window.location.href = 'user_info.html'; // Adjust path if user-info.html is not in the parent directory
+          }, 1500);
+
+        } else {
+          messageDiv.textContent = result.message || 'Registration failed. Please try again.';
+          messageDiv.style.color = 'red';
+        }
+      } catch (error) {
+        console.error('Error during registration:', error);
+        messageDiv.textContent = 'An unexpected error occurred. Please try again later.';
+        messageDiv.style.color = 'red';
+      }
+    });
+  </script>
+</body>
+
+</html>

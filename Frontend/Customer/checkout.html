@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+
+    <!-- Assuming style-food-menu.css exists and provides basic styles -->
+    <link rel="stylesheet" href="style-food-menu.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        xintegrity="sha512-Bz52/wzB/iRk9o1x5M5r8S/e2zJ2r1g9gHq/g3+Dq3O4i6v0xK/B6d8C/xJ/y0sQ3u2Q0vR/aA9g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Define your custom CSS variables (usually in style-food-menu.css) */
+        :root {
+            --background-color: #f8f9fa;
+            /* Light gray background */
+            --text-primary: #343a40;
+            /* Dark gray text */
+            --text-secondary: #6c757d;
+            /* Medium gray text */
+            --card-background: #ffffff;
+            /* White card background */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            /* Subtle shadow */
+            --border-light: #e0e0e0;
+            /* Light gray border */
+            --blue-main: #007bff;
+            /* Primary blue for accents */
+            --red-main: #dc3545;
+            /* Red for destructive actions */
+            --red-low: #c82333;
+            /* Darker red on hover */
+            --black: #000000;
+            /* Black for totals */
+            --off-white: #f8f9fa;
+            /* Off-white for input backgrounds */
+            --neutral-dark: #6c757d;
+            /* For grey buttons/text */
+
+            /* New custom colors for Tailwind replacements */
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: var(--background-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--card-background);
+            box-shadow: 0 2px 4px var(--shadow-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-logo img {
+            height: 30px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .cart-btn,
+        .profile-btn {
+            background-color: var(--blue-main);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1em;
+            transition: background-color 0.2s ease;
+        }
+
+        .cart-btn:hover,
+        .profile-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .cart-btn img,
+        .profile-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+
+        /* Specific styles for checkout page */
+        .checkout-page-content {
+            flex-grow: 1;
+            padding: 80px 20px 40px 20px;
+            background-color: var(--background-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .checkout-page-content h1 {
+            font-size: 36px;
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .checkout-summary-container {
+            background-color: var(--card-background);
+            box-shadow: 0 4px 8px var(--shadow-color);
+            padding: 25px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-radius: 10px;
+        }
+
+        .checkout-items-list {
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .checkout-item-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .checkout-item-card:last-of-type {
+            border-bottom: none;
+        }
+
+        .checkout-item-card img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border-radius: 8px;
+            /* Equivalent to Tailwind's rounded-lg */
+        }
+
+        .checkout-item-details {
+            flex-grow: 1;
+        }
+
+        .checkout-item-details h4 {
+            font-size: 1.1em;
+            /* Equivalent to Tailwind's text-lg */
+            margin: 0 0 5px 0;
+            color: var(--text-primary);
+            font-weight: 600;
+            /* Equivalent to Tailwind's font-semibold */
+        }
+
+        .checkout-item-details .quantity-text {
+            /* Specific class for quantity paragraph */
+            font-size: 0.9em;
+            /* Equivalent to Tailwind's text-sm */
+            color: var(--gray-600);
+            /* Equivalent to Tailwind's text-gray-600 */
+            margin: 0;
+        }
+
+        .checkout-item-details .price-text {
+            /* Specific class for price paragraph */
+            font-size: 1em;
+            /* Equivalent to Tailwind's text-md */
+            font-weight: 500;
+            /* Equivalent to Tailwind's font-medium */
+            color: var(--gray-800);
+            /* Equivalent to Tailwind's text-gray-800 */
+            margin: 0;
+        }
+
+
+        .checkout-totals {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--black);
+            padding-top: 15px;
+            flex-wrap: wrap;
+            /* Allow items to wrap for smaller screens */
+        }
+
+        .checkout-totals p {
+            width: 100%;
+            /* Ensure each line takes full width */
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            /* Spacing between lines */
+        }
+
+        /* NEW: Styling for the delivery charge note */
+        .checkout-totals .delivery-charge-note {
+            font-size: 0.7em;
+            /* Smaller than the total, but readable */
+            font-weight: 300;
+            /* Not bold */
+            color: var(--text-secondary);
+            /* Softer color */
+            margin-top: 10px;
+            margin-bottom: 10px;
+            /* Adjust spacing if needed */
+        }
+
+
+        .checkout-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .place-order-button {
+            background-color: var(--blue-main);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .place-order-button:hover:not(:disabled) {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .place-order-button:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+        }
+
+        .cancel-button {
+            background-color: var(--red-main);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .cancel-button:hover {
+            background-color: var(--red-low);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* New Payment Method & Details Section Styles */
+        .payment-method-section,
+        .payment-details-section,
+        .customer-details-section {
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            margin-top: 20px;
+        }
+
+        .customer-details-section h2,
+        .payment-method-section h2,
+        .payment-details-section h2 {
+            font-size: 1.4em;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .payment-option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 12px;
+            background-color: var(--off-white);
+            border: 1px solid var(--border-light);
+            transition: background-color 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .payment-option-label:hover {
+            background-color: #e9ecef;
+        }
+
+        .payment-option-label input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--blue-main);
+            border-radius: 50%;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .payment-option-label input[type="radio"]::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--blue-main);
+            transform: scale(0);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .payment-option-label input[type="radio"]:checked::before {
+            transform: scale(1);
+        }
+
+        /* Form group styling */
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            display: block;
+            /* Ensure label takes full width */
+            margin-bottom: 5px;
+            font-weight: bold;
+            /* Make labels bold */
+            color: #555;
+            /* Darker grey for labels */
+            font-size: 0.95em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        /* Added select for consistency */
+        .form-group textarea {
+            /* Added textarea for notes */
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            background-color: var(--off-white);
+            font-size: 1em;
+            color: var(--text-primary);
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group input[type="tel"]:focus,
+        .form-group select:focus,
+        /* Added select for consistency */
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue-main);
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .form-group-inline {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-group-inline .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* Loading spinner */
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Custom Message Box Styles */
+        .custom-message-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .custom-message-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            font-family: "Inter", sans-serif;
+            color: var(--text-primary);
+            max-width: 90%;
+            width: 400px;
+        }
+
+        .custom-message-box h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+            color: var(--text-primary);
+        }
+
+        .custom-message-box p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .custom-message-box i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .custom-message-box button {
+            background-color: var(--blue-main);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 1em;
+            transition: background-color 0.2s ease;
+        }
+
+        .custom-message-box button:hover {
+            background-color: #0056b3;
+        }
+
+        .custom-message-box .cancel-button {
+            background-color: var(--neutral-dark);
+        }
+
+        .custom-message-box .cancel-button:hover {
+            background-color: #5a6268;
+        }
+
+        /* NEW CUSTOM CSS FOR MODAL BUTTONS (replaces Tailwind) */
+        .custom-message-box .confirm-yes-btn {
+            background-color: var(--blue-500);
+            /* Equivalent to bg-blue-500 */
+            color: white;
+            font-weight: bold;
+            padding: 8px 16px;
+            /* Equivalent to py-2 px-4 */
+            border-radius: 8px;
+            /* Equivalent to rounded-lg */
+            transition: background-color 0.2s ease;
+            /* Equivalent to transition-colors duration-200 */
+            margin-right: 8px;
+            /* Equivalent to mr-2 */
+            border: none;
+            cursor: pointer;
+        }
+
+        .custom-message-box .confirm-yes-btn:hover {
+            background-color: var(--blue-600);
+            /* Equivalent to hover:bg-blue-600 */
+        }
+
+        .custom-message-box .confirm-no-btn {
+            background-color: var(--gray-500);
+            /* Equivalent to bg-gray-500 */
+            color: white;
+            font-weight: bold;
+            padding: 8px 16px;
+            /* Equivalent to py-2 px-4 */
+            border-radius: 8px;
+            /* Equivalent to rounded-lg */
+            transition: background-color 0.2s ease;
+            /* Equivalent to transition-colors duration-200 */
+            border: none;
+            cursor: pointer;
+        }
+
+        .custom-message-box .confirm-no-btn:hover {
+            background-color: var(--gray-600);
+            /* Equivalent to hover:bg-gray-600 */
+        }
+
+
+        /* Responsive adjustments for checkout page */
+        @media (max-width: 600px) {
+            .checkout-page-content {
+                padding: 70px 10px 20px 10px;
+            }
+
+            .checkout-summary-container {
+                padding: 15px;
+            }
+
+            .checkout-item-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .checkout-item-card img {
+                margin-bottom: 10px;
+            }
+
+            .checkout-totals {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .form-group-inline {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-group-inline .form-group {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="home">
+        <div class="navbar-logo">
+            <!-- Ensure this path is correct for your project structure relative to customer/checkout.html -->
+            <a href="../main-dashboard.html">
+                <img src="../../Assets/icons/Logo.svg" width="200" height="30" alt="UTeM Night Market Logo">
+            </a>
+        </div>
+        <div class="nav-buttons">
+            <!-- Adjust button links if necessary -->
+            <button class="cart-btn" aria-label="Shopping Cart" onclick="window.location.href='food-menu.html'">
+                <img src="../../Assets/icons/cart-icon.svg" alt="Shopping Cart Icon">
+                <span>Back to Menu</span>
+            </button>
+            <button class="profile-btn" aria-label="User Profile" onclick="window.location.href='customerprofile.php'">
+                <img src="../../Assets/icons/profile-icon.png" alt="User Profile Icon">
+            </button>
+        </div>
+    </nav>
+
+    <main class="checkout-page-content">
+        <h1>Order Summary</h1>
+        <div class="checkout-summary-container">
+            <div id="checkoutItemsList" class="checkout-items-list">
+                <!-- Checkout items will be loaded here by JavaScript -->
+                <p class="empty-cart-message">Loading cart...</p>
+            </div>
+            <div class="checkout-totals">
+                <p>Total Items: <span id="checkoutTotalItems">0</span></p>
+                <p class="delivery-charge-note">Delivery Charge: <span id="deliveryChargeDisplay">RM2.00</span></p>
+
+                <p>Order Total: <span id="checkoutOrderTotal">RM0.00</span></p>
+                <!-- Added fixed delivery charge note with specific class -->
+                </p>
+            </div>
+
+            <!-- Customer Details Section -->
+            <div class="customer-details-section">
+                <h2>Your Details</h2>
+                <div class="form-group">
+                    <label for="deliveryAddress">Delivery Address</label>
+                    <select id="deliveryAddress" required>
+                        <option value="">Select your delivery location</option>
+                        <option value="Satria Jebat">Satria Jebat</option>
+                        <option value="Satria Tuah">Satria Tuah</option>
+                        <option value="Satria Lekir">Satria Lekir</option>
+                        <option value="Satria Lekiu">Satria Lekiu</option>
+                        <option value="Satria Kasturi">Satria Kasturi</option>
+                        <option value="Lestari">Lestari</option>
+                        <option value="Al-Jazari">Al-Jazari</option>
+                        <option value="Masjid Sayyidina Abu Bakar UTeM">Masjid Sayyidina Abu Bakar UTeM</option>
+                        <option value="Perpustakaan Laman Hikmah">Perpustakaan Laman Hikmah</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="orderNotes">Delivery Notes (optional)</label>
+                    <textarea id="orderNotes" rows="2"
+                        placeholder="e.g., Leave at guardhouse, no ring doorbell"></textarea>
+                </div>
+            </div>
+
+            <!-- Payment Method Section -->
+            <div class="payment-method-section">
+                <h2>Payment Method</h2>
+                <div class="payment-options">
+                    <label class="payment-option-label">
+                        <input type="radio" name="paymentMethod" value="COD" checked disabled>
+                        <!-- Only COD, checked and disabled -->
+                        Cash on Delivery (COD)
+                    </label>
+                </div>
+            </div>
+
+            <div class="checkout-actions">
+                <button type="button" id="placeOrderButton" class="place-order-button">
+                    Place Order
+                </button>
+                <button type="button" id="cancelOrderButton" class="cancel-button">Cancel Order</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 UTeM Night Market. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const checkoutItemsList = document.getElementById("checkoutItemsList");
+            const checkoutTotalItems = document.getElementById("checkoutTotalItems");
+            const checkoutOrderTotal = document.getElementById("checkoutOrderTotal");
+            const placeOrderButton = document.getElementById("placeOrderButton");
+            const cancelOrderButton = document.getElementById("cancelOrderButton");
+
+            const deliveryAddressInput = document.getElementById("deliveryAddress");
+            const orderNotesInput = document.getElementById("orderNotes");
+
+            // --- Helper function to get query parameters ---
+            function getQueryParams() {
+                const params = {};
+                window.location.search.substring(1).split('&').forEach(param => {
+                    const [key, value] = param.split('=');
+                    if (key && value) {
+                        params[decodeURIComponent(key)] = decodeURIComponent(value);
+                    }
+                });
+                return params;
+            }
+
+            // Get stallId from URL (essential for stall-specific cart)
+            const queryParams = getQueryParams();
+            const currentStallId = queryParams.stallId || 'default_stall'; // Provide a fallback if stallId is missing
+
+            // Load cart data from localStorage using the stall-specific key
+            const cartKey = `foodMenuCart_${currentStallId}`;
+            const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+            let totalItems = 0;
+            let subTotalPrice = 0; // Renamed to subTotalPrice to avoid confusion with final total
+            const deliveryCharge = 2.00; // Fixed delivery charge
+
+            // Display "Loading cart..." initially if no items, then replace
+            checkoutItemsList.innerHTML = '<p class="empty-cart-message">Loading cart...</p>';
+
+            if (cart.length === 0) {
+                checkoutItemsList.innerHTML = '<p class="empty-cart-message">Your cart is empty. Please go back to the menu to add items.</p>';
+                placeOrderButton.disabled = true;
+            } else {
+                checkoutItemsList.innerHTML = ''; // Clear "Loading cart..." message
+                cart.forEach(item => {
+                    const itemElement = document.createElement("div");
+                    itemElement.classList.add("checkout-item-card");
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" onerror="this.onerror=null;this.src='https://placehold.co/70x70/E0E0E0/6C757D?text=No+Image';" alt="${item.name}">
+                        <div class="checkout-item-details">
+                            <h4 class="item-name">${item.name}</h4>
+                            <p class="quantity-text">Quantity: ${item.quantity}</p>
+                            <p class="price-text">Price: RM${(item.price * item.quantity).toFixed(2)}</p>
+                        </div>
+                    `;
+                    checkoutItemsList.appendChild(itemElement);
+
+                    totalItems += item.quantity;
+                    subTotalPrice += item.price * item.quantity;
+                });
+            }
+
+            const finalOrderTotal = subTotalPrice + deliveryCharge; // Calculate final total numerically
+
+            checkoutTotalItems.textContent = totalItems;
+            checkoutOrderTotal.textContent = `RM${finalOrderTotal.toFixed(2)}`; // Format for display
+
+            // --- Order Action Buttons ---
+            placeOrderButton.addEventListener("click", async () => {
+                const deliveryAddress = deliveryAddressInput.value;
+                const orderNotes = orderNotesInput.value.trim();
+
+                // Get customer_id from localStorage (assuming it's set on login)
+                const customerId = sessionStorage.getItem('customer_id');
+
+                if (!customerId) {
+                    showCustomMessage("User not logged in or customer ID missing. Please log in.", 'red');
+                    return;
+                }
+
+                if (deliveryAddress === "") {
+                    showCustomMessage("Please select a delivery location.", 'red');
+                    return;
+                }
+
+                if (cart.length === 0) {
+                    showCustomMessage("Your cart is empty. Please add items before placing an order.", 'red');
+                    return;
+                }
+
+                // Prepare data for the PHP backend
+                const orderData = {
+                    customer_id: customerId,
+                    stall_id: currentStallId, // Include stall_id in the order data
+                    deliveryAddress: deliveryAddress,
+                    orderNotes: orderNotes,
+                    items: cart, // Send the full cart details
+                    totalPrice: finalOrderTotal, // Send actual calculated total including delivery
+                    deliveryCharge: deliveryCharge,
+                    paymentMethod: 'Cash on Delivery' // Hardcoded as per requirement
+                };
+
+                // Disable button and show loading spinner
+                placeOrderButton.disabled = true;
+                placeOrderButton.innerHTML = '<div class="loading-spinner"></div> Processing...';
+
+                try {
+                    // Corrected path to process_order.php (from customer/checkout.html to backend/process_order.php)
+                    const response = await fetch('../../backend/process_order.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(orderData)
+                    });
+
+                    // Log the order data for debugging
+                    const result = await response.json();
+                    console.log(result);
+                    if (result.success) {
+                        const orderId = result.orderId;
+                        // Save the order details (including actual orderId from backend) to localStorage for confirmation page
+                        localStorage.setItem("currentOrder", JSON.stringify({
+                            order_id: orderId, // Use order_id to match backend's return
+                            customer: { address: deliveryAddress, notes: orderNotes },
+                            items: cart,
+                            totalItems: totalItems,
+                            totalPrice: orderData.totalPrice,
+                            deliveryCharge: deliveryCharge,
+                            status: 'Pending', // Initial status
+                            paymentMethod: 'Cash on Delivery',
+                            timestamp: new Date().toISOString(),
+                            stall_id: currentStallId // Also save stall_id for confirmation page
+                        }));
+                        localStorage.removeItem(cartKey); // Clear the active shopping cart using stall-specific key
+
+                        showCustomMessage(result.message, 'lightgreen', () => {
+                            // Redirect to order-confirmation.html with the order_id as a query parameter
+                            window.location.href = `order-confirmation.html?order_id=${orderId}`;
+                        });
+                    } else {
+                        showCustomMessage(result.message || "Failed to place order. Please try again.", 'red');
+                    }
+                } catch (error) {
+                    console.error('Error placing order:', error);
+                    showCustomMessage("An error occurred while placing your order. Please check your internet connection and try again.", 'red');
+                } finally {
+                    placeOrderButton.disabled = false;
+                    placeOrderButton.innerHTML = 'Place Order';
+                }
+            });
+
+            cancelOrderButton.addEventListener("click", () => {
+                showCustomConfirm("Are you sure you want to cancel your order? This will clear your cart.", () => {
+                    localStorage.removeItem(cartKey); // Clear stall-specific cart
+                    localStorage.removeItem("currentOrder"); // Also clear any pending order info
+                    window.location.href = `food-menu.html?stallId=${currentStallId}`; // Redirect back to the stall's menu
+                }, () => {
+                    // Do nothing if canceled
+                });
+            });
+
+            // Helper function to show custom messages (replaces alert)
+            function showCustomMessage(message, color, callback = null) {
+                const existingOverlay = document.querySelector('.custom-message-overlay');
+                if (existingOverlay) existingOverlay.remove();
+
+                const overlay = document.createElement('div');
+                overlay.classList.add('custom-message-overlay');
+
+                const messageBox = document.createElement('div');
+                messageBox.classList.add('custom-message-box');
+
+                const iconClass = color === 'lightgreen' ? 'fa-check-circle' : (color === 'red' ? 'fa-times-circle' : 'fa-info-circle');
+                const title = color === 'lightgreen' ? 'Success!' : (color === 'red' ? 'Error!' : 'Info');
+                const textColor = color === 'lightgreen' ? '#28a745' : (color === 'red' ? '#dc3545' : '#007bff');
+
+                messageBox.innerHTML = `
+                    <h3>${title}</h3>
+                    <i class="fas ${iconClass}" style="color: ${textColor};"></i>
+                    <p style="color: var(--text-primary);">${message}</p>
+                `;
+                overlay.appendChild(messageBox);
+                document.body.appendChild(overlay);
+
+                setTimeout(() => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                    // Only re-enable and reset button text if the message is not a success message leading to redirect
+                    if (color !== 'lightgreen' || !callback) {
+                        placeOrderButton.disabled = false;
+                        placeOrderButton.innerHTML = 'Place Order';
+                    }
+                    if (callback) callback();
+                }, (color === 'lightgreen' || color === 'var(--blue-main)') ? 3000 : 2000);
+            }
+
+            // Helper function to show custom confirmation (replaces confirm)
+            function showCustomConfirm(message, onConfirm, onCancel) {
+                const existingOverlay = document.querySelector('.custom-message-overlay');
+                if (existingOverlay) existingOverlay.remove();
+
+                const overlay = document.createElement('div');
+                overlay.classList.add('custom-message-overlay');
+
+                const confirmBox = document.createElement('div');
+                confirmBox.classList.add('custom-message-box');
+                confirmBox.innerHTML = `
+                    <h3>Confirm Action</h3>
+                    <p>${message}</p>
+                    <div class="mt-4">
+                        <button id="confirmYes" class="confirm-yes-btn">Yes</button>
+                        <button id="confirmNo" class="confirm-no-btn">No</button>
+                    </div>
+                `;
+                overlay.appendChild(confirmBox);
+                document.body.appendChild(overlay);
+
+                document.getElementById('confirmYes').addEventListener('click', () => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                    onConfirm();
+                });
+
+                document.getElementById('confirmNo').addEventListener('click', () => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                    onCancel();
+                });
+            }
+
+        }); // End DOMContentLoaded
+    </script>
+</body>
+
+</html>

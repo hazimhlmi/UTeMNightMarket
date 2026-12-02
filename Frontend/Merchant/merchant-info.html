@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchant Information</title>
+  <!-- Link to the merchant info specific CSS file -->
+  <link rel="stylesheet" href="style-merchant-info.css">
+  <!-- Google Fonts links - consistent with other pages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Universal reset and default font for consistency */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* Body styling to center content and set text color */
+    body {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px 10px;
+      /* Increased vertical padding to create top and bottom gap */
+      color: white;
+      /* Default text color for the form */
+    }
+
+    /* CSS Variables for consistent color palette */
+    :root {
+      --red-main: #da1212;
+      --red-low: #ff3f3fb8;
+      --blue-main: #11468f;
+      --blue-low: #306abd;
+      --black: #000000;
+      --grey: #454343;
+      --white: #fff;
+      --off-white: #f5f5f5;
+    }
+
+    /* Background image using a pseudo-element for depth */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("../../Assets/images/hero-section.jpg"), #000;
+      /* Uses the same background image */
+      background-position: center;
+      background-size: cover;
+      z-index: -1;
+      /* Pushes the background behind other content */
+    }
+
+    /* Logo positioning and styling - identical to other pages */
+    .logo {
+      position: fixed;
+      top: 50px;
+      left: 60px;
+      width: 190px;
+      height: 65px;
+      border-radius: 8px;
+      background-color: var(--white);
+      overflow: hidden;
+      padding-top: 10px;
+    }
+
+    /* Wrapper for the form content, with blur effect */
+    .wrapper {
+      width: 490px;
+      /* Consistent width */
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid #ffffff80;
+      /* Semi-transparent white border */
+      backdrop-filter: blur(18px);
+      /* Frosted glass effect */
+    }
+
+    /* Form layout using flexbox for a column arrangement */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Heading style for "Tell Us About Your Business" */
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    /* Styling for the tagline span */
+    span {
+      margin-bottom: 15px;
+    }
+
+    /* Container for standard input fields, with relative positioning for labels */
+    .input-field {
+      position: relative;
+      border-bottom: 2px solid #ccc;
+      /* Underline effect */
+      margin: 15px 0;
+    }
+
+    /* Styling for floating labels */
+    .input-field label {
+      position: absolute;
+      color: #fff;
+      top: 50%;
+      left: 0%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+      /* Allows clicks to pass through to input */
+      transition: 0.15s ease;
+      /* Smooth transition for label movement */
+      background: transparent;
+      /* Ensures no background interferes with blur effect */
+      padding: 0 2px;
+      /* Small horizontal padding to ensure label isn't cut by border */
+    }
+
+    /* Styling for input and textarea elements */
+    .input-field input,
+    .input-field textarea,
+    .input-field select {
+      /* Added select to this rule */
+      width: 100%;
+      /* height for input, min-height for textarea */
+      height: 40px;
+      /* Ensures consistent input field height */
+      color: #fff;
+      background: transparent;
+      border: none;
+      outline: none;
+      /* Removes default focus outline */
+      font-size: 16px;
+      padding: 12px 0 8px 0;
+      /* Adjusted padding for better label-text clearance */
+      resize: vertical;
+      /* Allow vertical resizing for textarea */
+      min-height: 40px;
+      /* Base height for textarea */
+    }
+
+    /* Specific styling for dropdowns */
+    .input-field select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23ffffff" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 16px;
+      cursor: pointer;
+      color: #fff;
+      /* Text color for selected option */
+      border-bottom: 2px solid #ccc;
+      /* Ensure underline consistency */
+      padding-right: 30px;
+      /* Space for the custom arrow */
+    }
+
+    .input-field select option {
+      background-color: var(--grey);
+      /* Background for dropdown options */
+      color: var(--white);
+      /* Text color for dropdown options */
+    }
+
+
+    /* Floating label animation when input/textarea is focused or has content */
+    .input-field input:focus~label,
+    .input-field input:not(:placeholder-shown):not(:focus)~label,
+    /* For input fields */
+    .input-field textarea:focus~label,
+    .input-field textarea:not(:placeholder-shown):not(:focus)~label,
+    /* For textarea */
+    .input-field select:focus~label,
+    .input-field select:not([value=""]):not(:focus)~label {
+      /* For select dropdowns */
+      font-size: 0.8rem;
+      top: -5px;
+      /* Moves it above the top edge of the input-field div */
+      transform: translateY(-100%);
+      /* Ensures it moves further up relative to its new position */
+      background: rgba(0,
+          0,
+          0,
+          0.7);
+      /* Slightly darken background behind floated label for contrast */
+      padding: 2px 5px;
+      /* Padding for the label itself when floated */
+      border-radius: 3px;
+      /* Slightly rounded background for label */
+    }
+
+    /* Specific styling for the textarea field wrapper */
+    .textarea-field {
+      min-height: 80px;
+      /* Give more space for the textarea */
+      margin-bottom: 30px;
+      /* Adjust margin for more space below textarea */
+    }
+
+    /* Hide default file input and style custom file upload */
+    .file-upload-container {
+      display: flex;
+      align-items: flex-end;
+      /* Align items to the bottom */
+      gap: 15px;
+      /* Space between upload field and preview */
+      margin: 20px 0 30px 0;
+      text-align: left;
+    }
+
+    .file-upload-field {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      /* Stack label and display name */
+      align-items: flex-start;
+      /* Align contents to the start */
+      flex-grow: 1;
+      /* Allow it to take available space */
+    }
+
+    .file-upload-label {
+      display: block;
+      background: #fff;
+      color: #000;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s ease, color 0.3s ease;
+      border: 2px solid transparent;
+      margin-bottom: 10px;
+      /* Space between button and file name display */
+    }
+
+    .file-upload-label:hover {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+
+    .file-upload-field input[type="file"] {
+      display: none;
+      /* Hide the actual file input */
+    }
+
+    .file-name-display {
+      font-size: 0.9rem;
+      color: #ccc;
+      /* Lighter color for file name */
+      word-break: break-all;
+      /* Ensures long file names wrap */
+      margin-top: 5px;
+      /* Adjust space between label and display */
+    }
+
+    .profile-photo-preview {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #fff;
+      flex-shrink: 0;
+      /* Prevent shrinking */
+    }
+
+    .profile-photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+    /* Button styling for "Complete Registration" */
+    button {
+      background: #fff;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-radius: 3px;
+      font-size: 16px;
+      border: 2px solid transparent;
+      /* Transparent border for hover effect */
+      transition: 0.3s ease;
+      /* Smooth transition for button states */
+      margin-top: 20px;
+      /* Added margin to separate from input fields */
+    }
+
+    button:hover {
+      background: transparent;
+      /* Background becomes transparent on hover */
+      color: #fff;
+      border: 2px solid #fff;
+      /* White border appears on hover */
+    }
+
+    /* Style for messages */
+    #message {
+      color: yellow;
+      /* Default for messages, change to red for errors, green for success */
+      margin-top: 10px;
+      margin-bottom: 15px;
+      /* Added margin-bottom for better spacing */
+      font-size: 0.9em;
+      text-align: center;
+      min-height: 20px;
+      /* Reserve space to prevent layout shifts */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Logo section - identical to other pages -->
+  <div class="logo">
+    <a href="../../index.html" id="logo-link"><img src="../../Assets/icons/Logo.svg" alt="logo" width="200px"></a>
+  </div>
+
+  <!-- Wrapper for the merchant information form -->
+  <div class="wrapper">
+    <form id="merchantInfoForm">
+      <h2>Tell Us About Your Business</h2>
+      <span>Provide the necessary details to set up your merchant profile.</span>
+
+      <!-- Message display area -->
+      <div id="message"></div>
+
+      <!-- Input field for Owner Name -->
+      <div class="input-field">
+        <input type="text" id="ownerName" required placeholder="">
+        <label for="ownerName">Owner Name</label>
+      </div>
+
+      <!-- Input field for Phone Number -->
+      <div class="input-field">
+        <input type="tel" id="merchantPhoneNumber" pattern="[0-9]{10,11}" required placeholder="">
+        <label for="merchantPhoneNumber">Phone Number (e.g., 0123456789)</label>
+      </div>
+
+      <!-- Input field for Store Name -->
+      <div class="input-field">
+        <input type="text" id="storeName" required placeholder="">
+        <label for="storeName">Store Name</label>
+      </div>
+
+      <!-- Textarea for Store Description -->
+      <div class="input-field textarea-field">
+        <textarea id="description" rows="4" required placeholder=""></textarea>
+        <label for="description">Store Description</label>
+      </div>
+
+      <!-- Input field for Opening Time -->
+      <div class="input-field">
+        <input type="time" id="openingTime" required placeholder="">
+        <label for="openingTime">Opening Time</label>
+      </div>
+
+      <!-- Input field for Closing Time -->
+      <div class="input-field">
+        <input type="time" id="closingTime" required placeholder="">
+        <label for="closingTime">Closing Time</label>
+      </div>
+
+      <!-- Select field for Days of Week - Adjusted to only have Wednesday -->
+      <div class="input-field">
+        <select id="dayOfWeek" required>
+          <option value="Wednesday" selected>Wednesday</option>
+        </select>
+        <label for="dayOfWeek">Days Open</label>
+      </div>
+
+      <!-- Input field for Street Address -->
+      <div class="input-field">
+        <select id="merchantStreetAddress" required>
+          <option value="" disabled selected>Select Street Address</option>
+          <option value="Parking Satria">Parking Satria</option>
+          <option value="Sasana Niaga">Sasana Niaga</option>
+        </select>
+        <label for="merchantStreetAddress">Street Address</label>
+      </div>
+
+      <!-- Input field for City -->
+      <div class="input-field">
+        <input type="text" id="merchantCity" required placeholder="">
+        <label for="merchantCity">City</label>
+      </div>
+
+      <!-- Input field for State -->
+      <div class="input-field">
+        <input type="text" id="merchantState" required placeholder="">
+        <label for="merchantState">State</label>
+      </div>
+
+      <!-- Input field for Postal Code -->
+      <div class="input-field">
+        <input type="text" id="merchantPostalCode" pattern="[0-9]{5}" required placeholder="">
+        <label for="merchantPostalCode">Postal Code</label>
+      </div>
+
+      <!-- Input field for Profile Photo Upload and Preview -->
+      <div class="file-upload-container">
+        <div class="file-upload-field">
+          <label for="profilePhoto" class="file-upload-label">Upload Profile Photo</label>
+          <input type="file" id="profilePhoto" accept="image/*" required>
+          <span class="file-name-display">No file chosen</span>
+        </div>
+        <div class="profile-photo-preview">
+          <img id="photoPreview" src="https://placehold.co/80x80/cccccc/ffffff?text=+" alt="Profile Photo Preview">
+        </div>
+      </div>
+
+      <!-- Complete Registration button -->
+      <button type="submit">Complete Registration</button>
+    </form>
+  </div>
+
+  <script>
+    // JavaScript to display the selected file name and image preview
+    document.addEventListener('DOMContentLoaded', function () {
+      const userId = sessionStorage.getItem('user_id');
+      const messageDiv = document.getElementById('message');
+      const merchantInfoForm = document.getElementById('merchantInfoForm');
+      const profilePhotoInput = document.getElementById('profilePhoto');
+      const fileNameDisplay = document.querySelector('.file-name-display');
+      const photoPreview = document.getElementById('photoPreview');
+      const selectDayOfWeek = document.getElementById('dayOfWeek');
+
+      // --- Redirect if no user_id is found (meaning merchant didn't register properly) ---
+      if (!userId) {
+        messageDiv.textContent = 'Please register as a merchant first.';
+        messageDiv.style.color = 'red';
+        setTimeout(() => {
+          window.location.href = '../register.html'; // Adjust path if register.html is not in parent
+        }, 2000);
+        return;
+      }
+
+      // --- Event listener for profile photo selection ---
+      profilePhotoInput.addEventListener('change', function () {
+        if (this.files.length > 0) {
+          const file = this.files[0];
+          fileNameDisplay.textContent = file.name;
+
+          // Read file as URL and set it as image source for preview
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            photoPreview.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        } else {
+          fileNameDisplay.textContent = 'No file chosen';
+          photoPreview.src = "https://placehold.co/80x80/cccccc/ffffff?text=+"; // Reset to placeholder
+        }
+      });
+
+      // --- Event listener for select dropdown change to float label ---
+      // This is still needed for the initial label positioning, even if only one option
+      selectDayOfWeek.addEventListener('change', function () {
+        if (this.value !== "") {
+          this.classList.add('has-value'); // Add a class to indicate it has a value
+        } else {
+          this.classList.remove('has-value');
+        }
+      });
+      // Trigger initial check for select to float label if 'Wednesday' is pre-selected
+      if (selectDayOfWeek.value !== "") {
+        selectDayOfWeek.classList.add('has-value');
+      }
+
+
+      // --- Form Submission Handler ---
+      merchantInfoForm.addEventListener('submit', async function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        // Get all form values
+        const ownerName = document.getElementById('ownerName').value.trim();
+        const merchantPhoneNumber = document.getElementById('merchantPhoneNumber').value.trim();
+        const storeName = document.getElementById('storeName').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const openingTime = document.getElementById('openingTime').value;
+        const closingTime = document.getElementById('closingTime').value;
+        const dayOfWeek = document.getElementById('dayOfWeek').value; // Will now always be "Wednesday"
+        const merchantStreetAddress = document.getElementById('merchantStreetAddress').value.trim();
+        const merchantCity = document.getElementById('merchantCity').value.trim();
+        const merchantState = document.getElementById('merchantState').value.trim();
+        const merchantPostalCode = document.getElementById('merchantPostalCode').value.trim();
+        const profilePhoto = profilePhotoInput.files[0]; // Get the file object
+
+        // Clear previous messages
+        messageDiv.textContent = '';
+        messageDiv.style.color = 'yellow'; // Default color
+
+        // --- Client-side Validation ---
+        if (!ownerName || !merchantPhoneNumber || !storeName || !description ||
+          !openingTime || !closingTime || !dayOfWeek || !merchantStreetAddress ||
+          !merchantCity || !merchantState || !merchantPostalCode || !profilePhoto) {
+          messageDiv.textContent = 'Please fill in all fields and upload a profile photo.';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+        const phonePattern = /^[0-9]{10,11}$/; // For 10 or 11 digits
+        if (!phonePattern.test(merchantPhoneNumber)) {
+          messageDiv.textContent = 'Invalid phone number format. Please enter 10 or 11 digits (e.g., 0123456789).';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+        const postalPattern = /^[0-9]{5}$/;
+        if (!postalPattern.test(merchantPostalCode)) {
+          messageDiv.textContent = 'Invalid postal code format. Must be 5 digits.';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+        // New: Client-side validation for opening day and times
+        if (dayOfWeek !== 'Wednesday') { // Though the select only offers Wednesday, this is a redundant check
+          messageDiv.textContent = 'The store can only be opened on Wednesday.';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+        if (openingTime >= closingTime) {
+          messageDiv.textContent = 'Closing time cannot be before or the same as opening time.';
+          messageDiv.style.color = 'red';
+          return;
+        }
+
+
+        // Create FormData object to send text data and the file
+        const formData = new FormData();
+        formData.append('userId', userId);
+        formData.append('ownerName', ownerName);
+        formData.append('phoneNumber', merchantPhoneNumber);
+        formData.append('storeName', storeName);
+        formData.append('description', description);
+        formData.append('openingTime', openingTime);
+        formData.append('closingTime', closingTime);
+        formData.append('dayOfWeek', dayOfWeek);
+        formData.append('streetAddress', merchantStreetAddress);
+        formData.append('city', merchantCity);
+        formData.append('state', merchantState);
+        formData.append('postalCode', merchantPostalCode);
+        formData.append('profilePhoto', profilePhoto); // Append the file
+
+        // --- Send data to backend ---
+        try {
+          // Path from Frontend/Merchant/merchant-info.html to backend/merchant_info.php
+          const response = await fetch('../../backend/merchant_info.php', {
+            method: 'POST',
+            // When sending FormData, the 'Content-Type' header is automatically set by the browser
+            // to 'multipart/form-data' with the correct boundary. Do NOT set it manually.
+            body: formData
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) { // Check response.ok for 2xx status codes
+            messageDiv.textContent = result.message;
+            messageDiv.style.color = 'lightgreen';
+            sessionStorage.removeItem('user_id');
+            setTimeout(() => {
+              window.location.href = 'profile.php'; // Redirect to merchant profile
+            }, 1500);
+          } else {
+            // Handle non-2xx responses (e.g., 400, 409, 500)
+            messageDiv.textContent = result.message || `Saving information failed with status: ${response.status}. Please try again.`;
+            messageDiv.style.color = 'red';
+          }
+        } catch (error) {
+          console.error('Error during merchant info submission:', error);
+          messageDiv.textContent = 'An unexpected network error occurred. Please check your server and connection.';
+          messageDiv.style.color = 'red';
+        }
+      });
+
+      // Make logo always redirect to index.html (root)
+      document.getElementById('logo-link').addEventListener('click', function (e) {
+        e.preventDefault();
+        window.location.href = '../../index.html';
+      });
+    });
+  </script>
+</body>
+
+</html>

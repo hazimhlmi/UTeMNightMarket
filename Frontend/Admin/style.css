@@ -1,0 +1,737 @@
+/* style.css */
+@import url("https://rsms.me/inter/inter.css");
+* {
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex; /* Use flexbox for layout */
+    background-color: hsl(
+      0,
+      0%,
+      100%
+    ); /* Light grey background for the main content area */
+  }
+
+  .sidebar {
+    width: 250px; /* Adjust as needed */
+    background-color: white(
+      98.51100000000001% 0 -0.00011
+    ); /* white background color for the sidebar */
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    height: flex; /* Full viewport height */
+    overflow-y: auto; /* Enable scrolling if content exceeds height */
+  }
+
+  .sidebar-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #fa9797; /* Separator line */
+    margin-bottom: 20px;
+  }
+
+  .utem-logo {
+    width: 200px; /* Adjust size */
+    height: 40px; /* Adjust size */
+    margin-bottom: 10px;
+  }
+
+  .utem-title {
+    font-size: 1em;
+    font-weight: bold;
+    color: #5c5f63; /* Lighter color for UTeM title */
+  }
+
+  .sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-item {
+    margin-bottom: 5px;
+  }
+
+  .menu-item a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: rgb(117, 113, 113);
+    text-decoration: none;
+    font-size: 1em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 5px; /* Slightly rounded corners */
+    margin: 0 10px; /* Margin to create space from sidebar edges */
+  }
+
+  .menu-item a:hover {
+    background-color: #e4546c; /* Darker background on hover */
+    color: hsl(0, 0%, 100%);
+  }
+
+  .menu-item i {
+    margin-right: 10px;
+    font-size: 1.2em; /* Adjust icon size */
+  }
+
+  /* Active state for the menu item */
+  .menu-item.active a {
+    background-color: #f8d7da; /* Light red/pink background */
+    color: #721c24; /* Darker red text color */
+    font-weight: bold;
+    pointer-events: none; /* Disable click on active item if it's already the current page */
+  }
+
+  /* For the main content area */
+  .content-area {
+    flex-grow: 1; /* Take up remaining space */
+    padding: 20px;
+    background-color: #fff; /* White background for content */
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .dashboard-h1 {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    border-top: 5px solid #cc0000; /* Red line at the top */
+  }
+
+  /*Header Page Section*/
+  .content-wrapper {
+    width: 100%;
+    max-width: 1200px; /* Adjust max-width as needed for the content area */
+    padding: 0 20px; /* Add some horizontal padding for smaller screens */
+  }
+
+  .header-section {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    border-top: 5px solid #cc0000; /* Red line at the top */
+  }
+
+  .header-section h1 {
+    color: #333;
+    font-size: 2.2em;
+    margin-bottom: 5px;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .sub-header {
+    color: #666;
+    font-size: 1.1em;
+    margin-top: 0;
+  }
+  /* Dashboard Overview */
+  /* Users Overview Grid */
+  .dashboard-total-users {
+    margin-left: 15;
+    background-color: #f8d7da;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    margin-left: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .users-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolum */
+    gap: 15px; /* Jarak antara kad */
+  }
+
+  .user-card {
+    background-color: #ff9999; /* Warna merah kad */
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .user-card .card-label {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  .user-card .card-value {
+    font-size: 2em;
+    font-weight: bold;
+  }
+
+  /* Revenue Table */
+  .dashboard-revenue {
+    background-color: #f8d7da; /* Warna latar belakang seperti imej */
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    margin-left: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  .revenue-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #fff; /* Latar belakang putih untuk jadual */
+    border-radius: 8px;
+    overflow: hidden; /* Untuk rounded corners */
+  }
+
+  .revenue-table th,
+  .revenue-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+  }
+
+  .revenue-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: #555;
+  }
+
+  .revenue-table tbody tr:last-child td {
+    border-bottom: none; /* Tiada border bawah untuk baris terakhir */
+  }
+
+  /* Styling for user management page */
+
+  .user-section {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #cc0000; /* Red line at the top */
+    margin-bottom: 25px;
+    max-width: 1200px; /* Limit the width of the user section */
+  }
+
+  .user-section h2 {
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #e0e0e0;
+    padding-bottom: 10px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    background-color: #fff;
+  }
+
+  thead th {
+    background-color: #f8f9fa;
+    color: #cc0000;
+    font-weight: bold;
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    border-bottom: 2px solid #e9ecef;
+  }
+
+  tbody tr {
+    background-color: #ffeaea;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    transition: background-color 0.2s ease-in-out;
+  }
+
+  tbody tr:hover {
+    background-color: #ffdcdc;
+  }
+
+  tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    color: #555;
+    font-size: 0.95em;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  /* Specific styling for the first row to match the image's top border */
+  tbody tr:first-child td {
+    border-top: none;
+  }
+
+  .name-cell {
+    display: flex;
+    align-items: center;
+  }
+
+  .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+  }
+
+  .name-text {
+    line-height: 1.3;
+  }
+
+  .action-links a {
+    color: #007bff;
+    text-decoration: none;
+    margin-right: 5px;
+  }
+
+  .action-links a:hover {
+    text-decoration: underline;
+  }
+
+  .status.active {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  .status.unactive {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  /*Styling untuk Order Overview Page*/
+
+  .order-container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Clearer shadow */
+    width: 100%;
+    max-width: 1000px; /* Maximum width for the container */
+    border-top: 5px solid #cc0000; /* Pink line at the top, softer than red */
+  }
+
+  h2 {
+    color: #333;
+    font-size: 2.2em;
+    margin-bottom: 25px;
+    text-align: center;
+    padding-bottom: 10px;
+    position: relative;
+  }
+
+  h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #ff69b4; /* Pink color for the heading underline */
+    border-radius: 2px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+    justify-content: space-between; /* Maintain space between elements */
+  }
+
+  .controls .input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .controls label {
+    font-size: 0.9em;
+    color: #555;
+    font-weight: 500;
+  }
+
+  .controls input[type="date"],
+  .controls input[type="text"] {
+    /* Removed select from here */
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .controls input[type="date"]:focus,
+  .controls input[type="text"]:focus {
+    /* Removed select from here */
+    border-color: #ff69b4;
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+  }
+
+  .controls .search-input-group {
+    position: relative;
+    margin-left: auto; /* Push to the right */
+  }
+
+  .controls .search-input-group input {
+    padding-right: 35px; /* Space for the icon */
+  }
+
+  .controls .search-input-group::before {
+    content: "🔍"; /* Magnifying glass icon */
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none; /* Ensure it doesn't interfere with input clicks */
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px; /* Larger space between rows */
+    background-color: #fff;
+  }
+
+  thead th {
+    background-color: #fce4ec; /* Light pink color for header */
+    color: #d81b60; /* Dark pink color for header text */
+    font-weight: bold;
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    border-bottom: 2px solid #f8bbd0; /* Header bottom line */
+  }
+
+  thead th:first-child {
+    border-top-left-radius: 8px;
+  }
+  thead th:last-child {
+    border-top-right-radius: 8px;
+  }
+
+  tbody tr {
+    background-color: #fff;
+    border-radius: 10px; /* More rounded corners for rows */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04); /* Soft shadow for each row */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  tbody tr:hover {
+    transform: translateY(-3px); /* Lift effect on hover */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    color: #555;
+    font-size: 0.95em;
+    border-bottom: 1px solid #eee; /* Thin line between cells */
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none; /* Remove bottom line for the last row */
+  }
+
+  /* Border radius for first and last cells in each row */
+  tbody tr td:first-child {
+    border-bottom-left-radius: 10px;
+    border-top-left-radius: 10px;
+  }
+  tbody tr td:last-child {
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+  .status {
+    padding: 6px 12px;
+    border-radius: 20px; /* Pill shape for status */
+    font-weight: bold;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    display: inline-block; /* So padding works well */
+  }
+
+  .status.delivered {
+    background-color: #e8f5e9; /* Light green */
+    color: #2e7d32; /* Dark green */
+  }
+
+  .status.pending {
+    background-color: #9bcbff;
+    color: #0862c2;
+  }
+
+  .status.cancelled {
+    background-color: #ffebee; /* Light red */
+    color: #c62828; /* Dark red */
+  }
+
+  /* Preparing - Yellow */
+  .status.preparing {
+    background-color: #f5e08a;
+    color: #856404;
+  }
+
+  /* Out For Delivery - Purple */
+  .status.out_for_delivery {
+    background-color: #dac2f8;
+    color: #51207e;
+  }
+}
+.status-title {
+  color: #222;
+  font-size: 1.25em;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
+}
+
+/* Make percentage italic in order summary */
+.percentage {
+  font-style: italic;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 16px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 8px 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+
+/* Progress Bar Fill */
+.progress-bar-fill {
+  height: 100%;
+  width: 0;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 8px;
+}
+
+.progress-bar-fill.blue {
+  background: #007bff;
+}
+.progress-bar-fill.yellow {
+  background: #ffe066;
+}
+.progress-bar-fill.purple {
+  background: #a259e6;
+}
+.progress-bar-fill.green {
+  background: #28a745;
+}
+.progress-bar-fill.red {
+  background: #dc3545;
+}
+
+.action-link {
+  color: #039be5; /* Bright blue for action links */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.action-link:hover {
+  color: #0277bd; /* Darker blue on hover */
+  text-decoration: underline;
+}
+
+.action-dropdown {
+    padding: 4px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fafbfc;
+    color: #222;
+    font-size: 1em;
+    outline: none;
+    transition: border 0.2s;
+    min-width: 120px;
+    cursor: pointer;
+}
+.action-dropdown:focus {
+    border-color: #007bff;
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 1.8em;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .controls .input-group,
+  .controls .search-input-group {
+    width: 100%;
+  }
+
+  thead th,
+  tbody td {
+    padding: 12px 8px;
+    font-size: 0.85em;
+  }
+
+  .status {
+    font-size: 0.7em;
+    padding: 4px 8px;
+  }
+}
+
+/* Order Summary */
+.order-summary-container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 1000px; /* Match .order-container */
+  margin: 30px auto 0 auto; /* Center and add spacing above */
+  border-top: 5px solid #cc0000;
+}
+
+/* Commission and Payment Section */
+
+.total-row {
+  background-color: #eee;
+  font-weight: bold;
+}
+.kpi-container {
+  background-color: #ffeaea;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Bayangan lembut */
+  width: 100%;
+  max-width: 500px; /* Lebar maksimum untuk kontainer KPI */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Ruang antara judul dan grid */
+}
+
+.kpi-container h2 {
+  color: #333;
+  font-size: 1.8em;
+  margin-top: 0;
+  margin-bottom: 0; /* Hapus margin bawah karena gap pada parent */
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1); /* Garis bawah untuk judul */
+  text-align: center;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dua kolom yang sama lebar */
+  gap: 15px; /* Ruang antara kad */
+}
+
+.kpi-card {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Bayangan lembut untuk setiap kad */
+  text-align: center;
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 60px; /* Tinggi minimum untuk kartu */
+}
+
+/* Gaya khusus untuk header grid */
+.kpi-card.header {
+  background-color: #e0e0e0; /* Latar belakang kelabu untuk header */
+  font-weight: 600;
+  color: #444;
+}
+
+/* Gaya khusus untuk baris data */
+.kpi-card.green-bg {
+  background-color: #e6ffe6; /* Hijau terang */
+  color: #28a745;
+  font-weight: 600;
+}
+
+.kpi-card.yellow-bg {
+  background-color: #fffde6; /* Kuning terang */
+  color: #ffc107;
+  font-weight: 600;
+}
+
+.kpi-card.blue-bg {
+  background-color: #e6f7ff; /* Biru terang */
+  color: #007bff;
+  font-weight: 600;
+}
+
+.kpi-card.purple-bg {
+  background-color: #f2e6ff; /* Ungu terang */
+  color: #6f42c1;
+  font-weight: 600;
+}
+
+.kpi-card.value {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+/* Responsiveness */
+@media (max-width: 480px) {
+  .kpi-container {
+    padding: 15px;
+  }
+
+  .kpi-container h2 {
+    font-size: 1.5em;
+  }
+
+  .kpi-grid {
+    gap: 10px; /* Kurangkan gap pada skrin kecil */
+  }
+
+  .kpi-card {
+    padding: 10px;
+    font-size: 1em;
+    min-height: 50px;
+  }
+
+  .kpi-card.value {
+    font-size: 1.1em;
+  }
+}

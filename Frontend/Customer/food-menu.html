@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu</title>
+
+    <link rel="stylesheet" href="style-food-menu.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        xintegrity="sha512-Fo3rlRLabx2r2dK0p8R9v2+O2qGf4O5rN/Gg6v9lKqL1v2X7w2J/7+rGgK/g3+Dq3O4i6v0xK/B6d8C/xJ/y0sQ3u2Q0w7O6uQ0vR/aA9g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+    <nav class="navbar" id="home">
+        <div class="navbar-logo">
+            <!-- Added an anchor tag around the logo image to link to the main dashboard -->
+            <a href="../main-dashboard.html">
+                <img src="../../Assets/icons/Logo.svg" width="200" height="30" alt="Stall Name Logo">
+            </a>
+        </div>
+        <div class="nav-buttons">
+            <button class="cart-btn" aria-label="Shopping Cart">
+                <img src="../../Assets/icons/cart-icon.svg" alt="Shopping Cart Icon">
+                <span class="cart-item-count">0</span>
+                <span class="cart-total-price">RM0.00</span>
+            </button>
+            <button class="profile-btn" aria-label="User Profile">
+                <img src="../../Assets/icons/profile-icon.png" alt="User Profile Icon">
+            </button>
+        </div>
+    </nav>
+
+    <section class="store-banner">
+        <div class="store-info">
+            <h1 id="stallNameBanner">Loading Stall...</h1>
+            <p id="stallDescriptionBanner">Fetching stall details...</p>
+            <div class="store-details">
+                <div class="opening-hours">
+                    <h2>Opening Hours:</h2>
+                    <p id="openingHoursText">--:-- AM - --:-- PM</p>
+                    <p></p>
+                </div>
+                <div class="location">
+                    <h2>Location:</h2>
+                    <p id="locationText">Loading location...</p>
+                </div>
+                <div class="store-status">
+                    <h2>Store Status:</h2>
+                    <p id="storeStatusText">Checking status...</p>
+                </div>
+            </div>
+        </div>
+        <div class="store-image">
+            <img id="stallImageBanner" src="https://placehold.co/400x200/f0f0f0/707070?text=Loading+Image"
+                alt="Loading Stall Image">
+        </div>
+    </section>
+
+    <section class="menu-list">
+        <h2>Menu List</h2>
+        <div class="menu-container">
+            <!-- Menu items will be dynamically loaded here by JavaScript -->
+            <p id="menuLoadingMessage" style="text-align: center; color: var(--text-secondary);">Loading menu items...
+            </p>
+        </div>
+    </section>
+
+    <!-- Food Detail Overlay -->
+    <div class="overlay" id="foodDetailOverlay">
+        <div class="overlay-card">
+            <button class="close-btn" aria-label="Close food details">&times;</button>
+            <img id="overlayFoodImage" src="" alt="Selected Food Item Image">
+            <div class="overlay-content">
+                <h3 id="overlayFoodName"></h3>
+                <p id="overlayFoodDescription"></p>
+                <p id="overlayFoodPrice" class="price"></p>
+                <div class="quantity-selector">
+                    <div class="counter-container">
+                        <button id="minusButton" class="action-button" aria-label="Decrease quantity">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span id="counterDisplay" class="counter-display">0</span>
+                        <button id="addButton" class="action-button" aria-label="Increase quantity">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="add-to-cart-overlay">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <span class="cart-sidebar-item-count">0 items</span>
+            <button class="close-sidebar-btn" aria-label="Close cart sidebar">&times;</button>
+        </div>
+        <div class="cart-items-list" id="cartItemsList">
+            <!-- Cart items will be dynamically added here by JavaScript -->
+            <p class="empty-cart-message">Your cart is empty.</p>
+        </div>
+        <div class="cart-summary-footer">
+            <button class="checkout-button" id="checkoutButton">Ready to Checkout (RM0.00)</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 UTeM Night Market. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- DOM Element References ---
+            const foodDetailOverlay = document.getElementById("foodDetailOverlay");
+            const closeOverlayBtn = foodDetailOverlay.querySelector(".close-btn");
+            const menuContainer = document.querySelector(".menu-container");
+            const menuLoadingMessage = document.getElementById("menuLoadingMessage");
+
+            // Elements inside the food detail overlay card
+            const overlayFoodImage = document.getElementById("overlayFoodImage");
+            const overlayFoodName = document.getElementById("overlayFoodName");
+            const overlayFoodDescription = document.getElementById(
+                "overlayFoodDescription"
+            );
+            const overlayFoodPrice = document.getElementById("overlayFoodPrice");
+
+            // Quantity selector elements in overlay
+            const minusButton = foodDetailOverlay.querySelector("#minusButton");
+            const addButton = foodDetailOverlay.querySelector("#addButton");
+            const counterDisplay = foodDetailOverlay.querySelector("#counterDisplay");
+            let currentQuantity = 0; // Quantity for the currently viewed item in the overlay
+
+            const addToCartOverlayBtn = foodDetailOverlay.querySelector(
+                ".add-to-cart-overlay"
+            );
+
+            // Cart Sidebar Elements
+            const cartBtnNavbar = document.querySelector(".cart-btn");
+            const cartItemCountNavbar = document.querySelector(".cart-item-count");
+            const cartTotalPriceNavbar = document.querySelector(".cart-total-price");
+            const cartSidebar = document.getElementById("cartSidebar");
+            const closeSidebarBtn = cartSidebar.querySelector(".close-sidebar-btn");
+            const cartItemsList = document.getElementById("cartItemsList");
+            const cartSidebarItemCount = cartSidebar.querySelector(
+                ".cart-sidebar-item-count"
+            );
+            const checkoutButton = document.getElementById("checkoutButton");
+            const emptyCartMessage = cartItemsList.querySelector(".empty-cart-message");
+
+            // Store Banner Elements
+            const stallNameBanner = document.getElementById("stallNameBanner");
+            const stallDescriptionBanner = document.getElementById("stallDescriptionBanner");
+            const openingHoursText = document.getElementById("openingHoursText");
+            const locationText = document.getElementById("locationText");
+            const storeStatusText = document.getElementById("storeStatusText");
+            const stallImageBanner = document.getElementById("stallImageBanner");
+
+
+            // --- Stall and Menu Data (will be fetched from API) ---
+            let currentStallId = ""; // Will be populated from URL
+            let currentStallMenu = []; // This will hold the menu items fetched from the API
+
+            // --- API Endpoint ---
+            const API_GET_STALL_DATA_URL = "../../backend/get_stall_data.php"; // Corrected path to go up two levels for backend
+
+            /**
+             * Parses URL query parameters.
+             * @returns {Object} An object containing key-value pairs of query parameters.
+             */
+            function getQueryParams() {
+                const params = {};
+                window.location.search.substring(1).split('&').forEach(param => {
+                    const [key, value] = param.split('=');
+                    if (key && value) {
+                        params[decodeURIComponent(key)] = decodeURIComponent(value);
+                    }
+                });
+                return params;
+            }
+
+            /**
+             * Helper function to get formatted image URL with fallbacks.
+             * @param {string} relativePath - The relative path from the database.
+             * @param {string} type - 'banner' or 'item' to determine placeholder size.
+             * @returns {string} The full or placeholder image URL.
+             */
+            function getFormattedImageUrl(relativePath, type = 'item') {
+                if (relativePath && !relativePath.startsWith("http")) {
+                    if (type === 'item') {
+                        // For food items
+                        return `../../Assets/${relativePath}`;
+                    } else if (type === 'banner') {
+                        return `../../Assets/${relativePath}`;
+                    }
+                } else if (!relativePath) {
+                    return type === 'banner'
+                        ? "https://placehold.co/400x200/f0f0f0/707070?text=No+Image"
+                        : "https://placehold.co/120x120/f0f0f0/333333?text=No+Image";
+                }
+                return relativePath; // Return as is if it's already an absolute URL
+            }
+
+            /**
+             * Fetches stall data and menu items from the backend API.
+             * @param {string} stallId - The ID of the stall to fetch data for.
+             */
+            async function fetchStallData(stallId) {
+                menuContainer.innerHTML = ""; // Clear any previous menu items first
+                menuLoadingMessage.style.display = "block"; // Then show loading message
+
+                try {
+                    console.log(`Fetching data for stallId: ${stallId} from ${API_GET_STALL_DATA_URL}`);
+                    const response = await fetch(`${API_GET_STALL_DATA_URL}?stallId=${stallId}`);
+                    // Check if response is OK (status 200-299)
+                    if (!response.ok) {
+                        const errorText = await response.text(); // Get raw error text from server
+                        console.error(`HTTP error! Status: ${response.status}, Message: ${response.statusText}, Response Text: ${errorText}`);
+                        // More specific error messages for the user
+                        stallNameBanner.textContent = "Error Loading Stall";
+                        stallDescriptionBanner.textContent = `Failed to load stall data. Server responded with status ${response.status}. Please try again later.`;
+                        openingHoursText.textContent = "N/A";
+                        locationText.textContent = "N/A";
+                        storeStatusText.textContent = "Offline or Error";
+                        stallImageBanner.src = getFormattedImageUrl(null, 'banner'); // Use placeholder
+                        stallImageBanner.alt = "Error loading image";
+                        menuContainer.innerHTML = `<p style="text-align: center; color: var(--red-main);">Failed to load menu items. Please check your network connection or server setup.</p>`;
+                        menuLoadingMessage.style.display = "none";
+                        throw new Error(`Server responded with status ${response.status}: ${response.statusText}`);
+                    }
+                    const data = await response.json();
+                    console.log("API Response (full data):", data); // Log the full API response for debugging
+
+                    if (data.success) {
+                        const stallInfo = data.stall_info;
+                        currentStallMenu = data.menu_items;
+                        console.log("Current Stall Menu (from API):", currentStallMenu); // Debug: Log fetched menu
+
+                        // Populate stall banner
+                        stallNameBanner.textContent = stallInfo.store_name || "Stall Name Not Available";
+                        stallDescriptionBanner.textContent = stallInfo.description || "No description available.";
+                        // Combine opening_time, closing_time, and day_of_week for display
+                        const openingHours = `${stallInfo.opening_time ? stallInfo.opening_time.substring(0, 5) : '--:--'} - ${stallInfo.closing_time ? stallInfo.closing_time.substring(0, 5) : '--:--'} (${stallInfo.day_of_week || 'N/A'})`;
+                        openingHoursText.textContent = openingHours;
+
+                        // Combine address parts
+                        const fullAddress = [
+                            stallInfo.address_line, // <-- This is the line address of the merchant
+                            stallInfo.city,
+                            stallInfo.state,
+                            stallInfo.postal_code
+                        ].filter(part => part && part !== 'N/A').join(', ');
+                        locationText.textContent = stallInfo.address_line || "Loading location...";
+
+                        storeStatusText.textContent = "Open Now"; // Assuming always open, adjust as needed from DB
+
+                        stallImageBanner.src = getFormattedImageUrl(stallInfo.image_url, 'banner');
+                        stallImageBanner.alt = `${stallInfo.store_name} Image`;
+
+                        // Render menu items
+                        renderMenu(currentStallMenu);
+                        menuLoadingMessage.style.display = "none"; // Hide loading message
+                    } else {
+                        // Handle API error or stall not found as reported by the backend's 'success: false'
+                        stallNameBanner.textContent = "Stall Not Found";
+                        stallDescriptionBanner.textContent = data.message || "The requested stall could not be found. Please return to the main dashboard.";
+                        openingHoursText.textContent = "N/A";
+                        locationText.textContent = "N/A";
+                        storeStatusText.textContent = "Unknown";
+                        stallImageBanner.src = getFormattedImageUrl(null, 'banner'); // Use placeholder
+                        stallImageBanner.alt = "Stall not found placeholder image";
+                        menuContainer.innerHTML = `<p style="text-align: center; color: var(--text-secondary);">No menu available for this stall or an error occurred.</p>`;
+                        menuLoadingMessage.style.display = "none";
+                    }
+                } catch (error) {
+                    console.error("Error fetching stall data:", error);
+                    stallNameBanner.textContent = "Network Error";
+                    stallDescriptionBanner.textContent = "There was a problem connecting to the server. Please check your internet connection.";
+                    openingHoursText.textContent = "N/A";
+                    locationText.textContent = "N/A";
+                    storeStatusText.textContent = "Disconnected";
+                    stallImageBanner.src = getFormattedImageUrl(null, 'banner'); // Use placeholder
+                    stallImageBanner.alt = "Error loading image";
+                    menuContainer.innerHTML = `<p style="text-align: center; color: var(--red-main);">Failed to load menu items. Please check your network connection.</p>`;
+                    menuLoadingMessage.style.display = "none";
+                }
+            }
+
+            /**
+             * Renders the menu items for the current stall.
+             * @param {Array} menuItems - An array of menu item objects.
+             */
+            function renderMenu(menuItems) {
+                menuContainer.innerHTML = ""; // Clear existing menu items
+                console.log("Rendering menu with items:", menuItems); // Debug: Log items passed to renderMenu
+
+                if (menuItems && menuItems.length > 0) {
+                    menuItems.forEach((item) => {
+                        const menuItemCard = document.createElement("div");
+                        menuItemCard.classList.add("menu-item");
+                        menuItemCard.dataset.id = item.id;
+                        menuItemCard.dataset.name = item.name;
+                        menuItemCard.dataset.description = item.description;
+                        menuItemCard.dataset.price = parseFloat(item.price).toFixed(2);
+
+                        // Use helper directly, no need to adjust further
+                        let itemImageUrl = getFormattedImageUrl(item.image_url, 'item');
+                        menuItemCard.dataset.image = itemImageUrl;
+
+                        menuItemCard.innerHTML = `  
+                <img src="${itemImageUrl}" alt="${item.name}">
+                <div class="item-details">
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    <div class="price-and-add">
+                        <span class="price">RM${parseFloat(item.price).toFixed(2)}</span>
+                        <button class="add-to-cart quantity-control" aria-label="Add ${item.name} to cart">
+                            <img src="../../Assets/icons/add-icon.svg" alt="Add to Cart Icon">
+                        </button>
+                    </div>
+                </div>
+            `;
+                        menuContainer.appendChild(menuItemCard);
+                    });
+                    // Event delegation replaces direct attachment here
+                } else {
+                    menuContainer.innerHTML = "<p style='text-align: center; color: var(--text-secondary);'>No menu items found for this stall.</p>";
+                }
+            }
+            /**
+             * Updates the quantity display in the food detail overlay.
+             */
+            function updateOverlayQuantityDisplay() {
+                counterDisplay.textContent = currentQuantity;
+                // Disable minus button if quantity is 1
+                minusButton.disabled = currentQuantity <= 1;
+            }
+
+            /**
+             * Updates the cart display in the navbar and the sidebar.
+             * Recalculates total items and total price.
+             */
+            function updateCartDisplay() {
+                let totalItems = 0;
+                let totalPrice = 0;
+
+                // Calculate totals from the cart array
+                cart.forEach((item) => {
+                    totalItems += item.quantity;
+                    totalPrice += item.price * item.quantity;
+                });
+
+                // Update Navbar Cart Button
+                cartItemCountNavbar.textContent = totalItems;
+                cartTotalPriceNavbar.textContent = `RM${totalPrice.toFixed(2)}`;
+
+                if (totalItems > 0) {
+                    cartBtnNavbar.classList.add("has-items");
+                } else {
+                    cartBtnNavbar.classList.remove("has-items");
+                }
+
+                // Update Cart Sidebar
+                cartSidebarItemCount.textContent = `${totalItems} items`;
+                checkoutButton.textContent = `Ready to Checkout (RM${totalPrice.toFixed(
+                    2
+                )})`;
+                checkoutButton.disabled = totalItems === 0;
+
+                // Clear existing cart items in sidebar
+                cartItemsList.innerHTML = ""; // Clear all children
+
+                // Show/hide empty cart message
+                if (cart.length === 0) {
+                    emptyCartMessage.style.display = "block";
+                    cartItemsList.appendChild(emptyCartMessage); // Re-add if it was removed
+                } else {
+                    emptyCartMessage.style.display = "none";
+                    // Render each item in the cart
+                    cart.forEach((item) => {
+                        const cartItemCard = document.createElement("div");
+                        cartItemCard.classList.add("cart-item-card");
+                        cartItemCard.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <p class="item-price">RM${(
+                                item.price * item.quantity
+                            ).toFixed(2)}</p>
+                            </div>
+                            <div class="cart-item-controls" data-item-id="${item.id}">
+                                <button class="action-button minus-cart-item" aria-label="Decrease quantity">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="item-quantity">${item.quantity}</span>
+                                <button class="action-button add-cart-item" aria-label="Increase quantity">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        `;
+                        cartItemsList.appendChild(cartItemCard);
+                    });
+                }
+
+                // Store cart data in localStorage after every update
+                localStorage.setItem(cartKey, JSON.stringify(cart)); // Use stall-specific key
+                console.log("Cart updated and saved:", cart); // Debug: Log cart after update
+
+                // Re-attach event listeners for dynamically created cart item buttons
+                attachCartItemButtonListeners();
+            }
+
+            /**
+             * Adds or updates an item in the cart.
+             * @param {Object} itemToAdd - The item object to add/update. Must have id, name, price, image.
+             * @param {number} quantity - The quantity to add.
+             */
+            function addToCart(itemToAdd, quantity) {
+                console.log("Attempting to add to cart:", itemToAdd, "Quantity:", quantity); // Debug: Log item and quantity
+                const existingItemIndex = cart.findIndex(
+                    (item) => item.id === itemToAdd.id
+                );
+
+                if (existingItemIndex > -1) {
+                    // Item already in cart, update quantity
+                    cart[existingItemIndex].quantity += quantity;
+                    console.log("Updated existing item in cart. New quantity:", cart[existingItemIndex].quantity);
+                } else {
+                    // Item not in cart, add new
+                    cart.push({ ...itemToAdd, quantity: quantity });
+                    console.log("Added new item to cart.");
+                }
+                updateCartDisplay();
+            }
+
+            /**
+             * Decreases the quantity of an item in the cart or removes it if quantity reaches 0.
+             * @param {string} itemId - The ID of the item to remove.
+             */
+            function removeFromCart(itemId) {
+                console.log("Attempting to remove from cart. Item ID:", itemId); // Debug: Log item ID
+                const existingItemIndex = cart.findIndex((item) => item.id === parseInt(itemId)); // Parse to int
+
+                if (existingItemIndex > -1) {
+                    cart[existingItemIndex].quantity--;
+                    if (cart[existingItemIndex].quantity <= 0) {
+                        cart.splice(existingItemIndex, 1); // Remove item if quantity is 0 or less
+                        console.log("Item removed from cart.");
+                    } else {
+                        console.log("Decreased quantity of item. New quantity:", cart[existingItemIndex].quantity);
+                    }
+                }
+                updateCartDisplay();
+            }
+
+            /**
+             * Attaches event listeners to the add/minus buttons within the cart sidebar.
+             * This needs to be called after the sidebar content is updated because buttons are dynamic.
+             */
+            function attachCartItemButtonListeners() {
+                // Remove existing listeners to prevent duplicates
+                cartItemsList.querySelectorAll(".add-cart-item").forEach(button => {
+                    button.onclick = null; // Clear previous handler
+                });
+                cartItemsList.querySelectorAll(".minus-cart-item").forEach(button => {
+                    button.onclick = null; // Clear previous handler
+                });
+
+                // Use event delegation for dynamically added buttons
+                cartItemsList.querySelectorAll(".add-cart-item").forEach((button) => {
+                    button.onclick = (event) => {
+                        const itemId = event.target.closest(".cart-item-controls").dataset.itemId;
+                        console.log("Sidebar Add button clicked for item ID:", itemId); // Debug: Log button click
+                        // Find the item in the currentStallMenu
+                        const item = currentStallMenu.find((mItem) => mItem.id === parseInt(itemId));
+                        if (item) {
+                            addToCart({
+                                id: item.id,
+                                name: item.name,
+                                price: parseFloat(item.price),
+                                image: getFormattedImageUrl(item.image_url, 'item') // Ensure correct image path
+                            }, 1); // Add one more to cart
+                        } else {
+                            console.warn("Item not found in currentStallMenu for adding from sidebar:", itemId);
+                        }
+                    };
+                });
+
+                cartItemsList.querySelectorAll(".minus-cart-item").forEach((button) => {
+                    button.onclick = (event) => {
+                        const itemId = event.target.closest(".cart-item-controls").dataset.itemId;
+                        console.log("Sidebar Minus button clicked for item ID:", itemId); // Debug: Log button click
+                        removeFromCart(itemId);
+                    };
+                });
+            }
+
+            // --- Initial Setup and Event Listeners ---
+
+            // Get stallId from URL and fetch data
+            const queryParams = getQueryParams();
+            currentStallId = queryParams.stallId;
+
+            // --- Cart Data Model ---
+            // Load cart from localStorage or initialize as empty array
+            // Moved here to ensure currentStallId is populated
+            const cartKey = `foodMenuCart_${currentStallId}`; // Corrected template literal syntax
+            let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+            console.log("Cart loaded from localStorage:", cart); // Debug: Log cart on load
+
+            // Initialize cart display on page load (now with potentially stall-specific cart)
+            updateCartDisplay();
+
+            if (currentStallId) {
+                fetchStallData(currentStallId);
+            } else {
+                // Handle case where no stallId is provided in the URL
+                stallNameBanner.textContent = "Error: No Stall Selected";
+                stallDescriptionBanner.textContent = "Please return to the main dashboard and select a stall.";
+                openingHoursText.textContent = "N/A";
+                locationText.textContent = "N/A";
+                storeStatusText.textContent = "Error";
+                stallImageBanner.src = getFormattedImageUrl(null, 'banner'); // Use placeholder
+                stallImageBanner.alt = "No stall ID provided";
+                menuContainer.innerHTML = `<p style="text-align: center; color: var(--red-main);">No stall selected. Please go back to the dashboard.</p>`;
+                menuLoadingMessage.style.display = "none";
+            }
+
+            // Event listener for opening the cart sidebar
+            cartBtnNavbar.addEventListener("click", () => {
+                cartSidebar.classList.add("active");
+                console.log("Cart sidebar opened.");
+            });
+
+            // Event listener for closing the cart sidebar
+            closeSidebarBtn.addEventListener("click", () => {
+                cartSidebar.classList.remove("active");
+                console.log("Cart sidebar closed.");
+            });
+
+            // Event listener for closing the food detail overlay
+            closeOverlayBtn.addEventListener("click", () => {
+                foodDetailOverlay.classList.remove("active");
+                console.log("Food detail overlay closed."); // Debug: Log overlay close
+            });
+
+            // Close overlay when clicking outside the overlay-card
+            foodDetailOverlay.addEventListener("click", (event) => {
+                if (event.target === foodDetailOverlay) {
+                    foodDetailOverlay.classList.remove("active");
+                    console.log("Food detail overlay closed by backdrop click."); // Debug: Log backdrop close
+                }
+            });
+
+            // Event listeners for quantity buttons in the food detail overlay
+            minusButton.addEventListener("click", () => {
+                if (currentQuantity > 1) { // Minimum quantity is 1 for adding
+                    currentQuantity--;
+                    updateOverlayQuantityDisplay();
+                    console.log("Quantity decreased to:", currentQuantity); // Debug: Log quantity change
+                }
+            });
+
+            addButton.addEventListener("click", () => {
+                currentQuantity++;
+                updateOverlayQuantityDisplay();
+                console.log("Quantity increased to:", currentQuantity); // Debug: Log quantity change
+            });
+
+            // "Add to Cart" button in the food detail overlay
+            addToCartOverlayBtn.addEventListener("click", () => {
+                const itemId = addToCartOverlayBtn.dataset.itemId;
+                console.log("Add to Cart button (overlay) clicked for item ID:", itemId); // Debug: Log button click
+
+                // Find the item by its 'id' property from the fetched menu
+                const itemToAdd = currentStallMenu.find((item) => item.id === parseInt(itemId));
+
+                if (itemToAdd && currentQuantity > 0) {
+                    addToCart({
+                        id: itemToAdd.id,
+                        name: itemToAdd.name,
+                        price: parseFloat(itemToAdd.price), // Ensure price is number
+                        image: getFormattedImageUrl(itemToAdd.image_url, 'item') // Use the adjusted image URL
+                    }, currentQuantity);
+                    foodDetailOverlay.classList.remove("active"); // Close overlay after adding to cart
+                } else if (currentQuantity === 0) {
+                    console.warn("Attempted to add 0 quantity to cart.");
+                }
+            });
+
+            // Event delegation for menu item clicks (both card and "add to cart" button)
+            menuContainer.addEventListener('click', (event) => {
+                const menuItemCard = event.target.closest('.menu-item');
+                if (!menuItemCard) return; // Click was not on a menu item card or its children
+
+                // Check if the 'add-to-cart' button was clicked directly
+                const addToCartButton = event.target.closest('.add-to-cart');
+
+                // Get item data from the clicked card's dataset
+                const id = parseInt(menuItemCard.dataset.id); // Parse to int for consistency
+                const name = menuItemCard.dataset.name;
+                const description = menuItemCard.dataset.description;
+                const price = parseFloat(menuItemCard.dataset.price);
+                const image = menuItemCard.dataset.image; // Already adjusted by renderMenu
+
+                if (addToCartButton) {
+                    // If 'Add to Cart' button was clicked, add 1 quantity directly
+                    event.stopPropagation(); // Prevent the card click listener from firing
+                    console.log("Direct 'Add to Cart' button clicked for item ID:", id);
+                    addToCart({
+                        id: id,
+                        name: name,
+                        price: price,
+                        image: image
+                    }, 1);
+                } else {
+                    // If anywhere else on the card was clicked, open the overlay
+                    console.log("Menu item card clicked (opening overlay):", id);
+                    overlayFoodImage.src = image;
+                    overlayFoodImage.alt = name;
+                    overlayFoodName.textContent = name;
+                    overlayFoodDescription.textContent = description;
+                    overlayFoodPrice.textContent = `RM${price.toFixed(2)}`; // Format price for display
+
+                    // Store the ID of the current item being viewed in the overlay
+                    addToCartOverlayBtn.dataset.itemId = id;
+
+                    // Reset quantity to 1 when a new item is opened, or set to existing cart quantity
+                    const existingCartItem = cart.find((cartItem) => cartItem.id === id);
+                    currentQuantity = existingCartItem ? existingCartItem.quantity : 1;
+                    updateOverlayQuantityDisplay();
+                    console.log("Overlay populated. Current quantity for overlay:", currentQuantity);
+
+                    // Show the overlay
+                    foodDetailOverlay.classList.add("active");
+                }
+            });
+
+            // Checkout Button Click Listener
+            checkoutButton.addEventListener("click", () => {
+                if (cart.length > 0) {
+                    // You can redirect to a checkout page here.
+                    // The checkout page would then read the 'foodMenuCart_{stallId}' from localStorage.
+                    window.location.href = `checkout.html?stallId=${currentStallId}`;
+                    console.log("Proceeding to checkout with cart:", cart);
+                } else {
+                    // Using a simple alert for now, consider a custom modal for better UX
+                    alert("Your cart is empty. Please add items before checking out.");
+                }
+            });
+
+        }); // End DOMContentLoaded
+    </script>
+</body>
+
+</html>

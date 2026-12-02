@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTeM Night Market Dashboard</title>
+    <!-- Assuming style-main-dashboard.css is in the same directory as main-dashboard.html -->
+    <link rel="stylesheet" href="Customer/style-main-dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+    <!-- Link Swiper's CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /*
+        * New CSS for the profile sidebar and overlay
+        * Consider moving these styles to Customer/style-main-dashboard.css for better organization
+        */
+        .profile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            /* Hidden by default */
+            width: 280px;
+            /* Width of the sidebar */
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease-in-out;
+            z-index: 1000;
+            /* Ensure it's above other content */
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            border-left: 1px solid #eee;
+        }
+
+        .profile-sidebar.active {
+            right: 0;
+            /* Slide in */
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 1.2em;
+        }
+
+        .sidebar-close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #555;
+            transition: color 0.2s ease;
+        }
+
+        .sidebar-close-btn:hover {
+            color: #000;
+        }
+
+        .sidebar-button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background-color: #f0f2f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .sidebar-button:hover {
+            background-color: #e0e2e5;
+            transform: translateY(-1px);
+        }
+
+        .sidebar-button i {
+            color: #007bff;
+            /* Blue for profile icon */
+        }
+
+        .sidebar-button.logout i {
+            color: #dc3545;
+            /* Red for logout icon */
+        }
+
+        /* Overlay backdrop for when sidebar is active */
+        .sidebar-overlay-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+            /* Hidden by default */
+        }
+
+        .sidebar-overlay-backdrop.active {
+            display: block;
+            /* Show when active */
+        }
+
+        /* Custom Modal for alerts */
+        .custom-modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            /* Higher than sidebar */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .custom-modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .custom-modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .custom-modal-backdrop.active .custom-modal-content {
+            transform: translateY(0);
+        }
+
+        .custom-modal-content h4 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.3em;
+        }
+
+        .custom-modal-content p {
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .custom-modal-content button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.2s ease;
+        }
+
+        .custom-modal-content button:hover {
+            background-color: #0056b3;
+        }
+
+        .custom-modal-content.error-modal button {
+            background-color: #dc3545;
+        }
+
+        .custom-modal-content.error-modal button:hover {
+            background-color: #c82333;
+        }
+
+        /* Responsive adjustments for sidebar */
+        @media (max-width: 768px) {
+            .profile-sidebar {
+                width: 250px;
+                /* Slightly smaller width on mobile */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-sidebar {
+                width: 100%;
+                /* Full width on very small screens */
+                right: -100%;
+            }
+
+            .profile-sidebar.active {
+                right: 0;
+            }
+
+            .sidebar-header {
+                padding-bottom: 10px;
+                margin-bottom: 15px;
+            }
+
+            .sidebar-button {
+                padding: 10px 12px;
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="home">
+        <div class="navbar-logo">
+            <img src="../Assets/icons/Logo.svg" width="200" height="30" alt="Logo">
+        </div>
+        <div class="nav-buttons">
+            <button class="cart-btn" aria-label="Shopping Cart">
+                <img src="../Assets/icons/cart-icon.svg" alt="cart-icon">
+            </button>
+            <button class="profile-btn" aria-label="User Profile">
+                <img src="../Assets/icons/profile-icon.png" alt="profile-icon">
+            </button>
+        </div>
+    </nav>
+
+    <!-- Profile Sidebar -->
+    <div class="profile-sidebar" id="profileSidebar">
+        <div class="sidebar-header">
+            <h3>User Menu</h3>
+            <button class="sidebar-close-btn" aria-label="Close menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-button-container">
+            <button class="sidebar-button" id="goToProfileBtn">
+                <i class="fas fa-user-circle"></i>
+                <span>Go to Profile</span>
+            </button>
+            <button class="sidebar-button logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Log Out</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay Backdrop -->
+    <div class="sidebar-overlay-backdrop" id="sidebarOverlayBackdrop"></div>
+
+    <!-- Custom Modal Structure -->
+    <div class="custom-modal-backdrop" id="customModal">
+        <div class="custom-modal-content">
+            <h4 id="modalTitle"></h4>
+            <p id="modalMessage"></p>
+            <button id="modalConfirmBtn">OK</button>
+        </div>
+    </div>
+
+    <!-- Presentation Slide -->
+    <section class="presentation-section">
+        <!-- Swiper -->
+        <div class="swiper-container mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="../Assets/images/pasar1.png" alt="Night Market Scene 1"></div>
+                <div class="swiper-slide"><img src="../Assets/images/pasar2.png" alt="Night Market Scene 2"></div>
+                <div class="swiper-slide"><img src="../Assets/images/pasar3.png" alt="Night Market Scene 3"></div>
+            </div>
+            <!-- Add Pagination -->
+            <div class="swiper-pagination"></div>
+            <!-- Add Navigation -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Stall-List -->
+    <section class="stall-list-section">
+        <div class="search-bar">
+            <div class="search-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <input type="text" id="stall-search-input" placeholder="Enter Stall Name">
+        </div>
+        <h2>Your Favourite <span class="night">Night</span> <span class="market">Market</span> is Here !!! </h2>
+        <div class="stall-container" id="merchant-list-container">
+            <!-- Merchant cards will be loaded here dynamically by JavaScript -->
+            <!-- Existing static cards, now made clickable with data-stall-id -->
+            <div class="stall-card" data-stall-id="fruit-stall">
+                <div class="stall-card-image-wrapper">
+                    <img src="../Assets/images/fruits_jus.png" alt="Fruit Stall Image"
+                        onerror="this.onerror=null;this.src='https://placehold.co/285x155/E0E0E0/333333?text=No+Image';">
+                </div>
+                <div class="stall-card-content">
+                    <h2>Fresh Fruits & Juices</h2>
+                    <p>Enjoy a variety of fresh seasonal fruits and revitalizing juices.</p>
+                </div>
+            </div>
+
+            <div class="stall-card" data-stall-id="takoyaki-stall">
+                <div class="stall-card-image-wrapper">
+                    <img src="../Assets/images/takoyaki.png" alt="Takoyaki Stall Image"
+                        onerror="this.onerror=null;this.src='https://placehold.co/285x155/E0E0E0/333333?text=No+Image';">
+                </div>
+                <div class="stall-card-content">
+                    <h2>Delicious Takoyaki</h2>
+                    <p>Authentic Japanese Takoyaki, crispy on the outside, soft on the inside.</p>
+                </div>
+            </div>
+
+            <div class="stall-card" data-stall-id="nasi-lemak-stall">
+                <div class="stall-card-image-wrapper">
+                    <img src="../Assets/images/nasi_lemak.png" alt="Nasi Lemak Stall Image"
+                        onerror="this.onerror=null;this.src='https://placehold.co/285x155/E0E0E0/333333?text=No+Image';">
+                </div>
+                <div class="stall-card-content">
+                    <h2>Nasi Lemak Heaven</h2>
+                    <p>Malaysia's favorite dish, Nasi Lemak, served with various accompaniments.</p>
+                </div>
+            </div>
+            <!-- More static or dynamically loaded merchant cards would go here -->
+        </div>
+        <!-- Loading spinner for infinite scroll -->
+        <div class="loading-spinner" id="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i> Loading more stalls...
+        </div>
+    </section>
+
+    <!-- Merchant Detail Overlay (Hidden by default) -->
+    <div class="overlay-backdrop" id="merchant-detail-overlay">
+        <div class="overlay-card">
+            <button class="overlay-close-btn" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="overlay-card-content">
+                <img id="overlay-merchant-image" src="" alt="Merchant Image" class="overlay-merchant-image">
+                <h3 id="overlay-merchant-name"></h3>
+                <p id="overlay-merchant-description"></p>
+                <div class="overlay-details-grid">
+                    <div><strong><i class="fas fa-clock"></i> Opening Hours:</strong> <span
+                            id="overlay-merchant-hours"></span></div>
+                    <div><strong><i class="fas fa-calendar-alt"></i> Days Open:</strong> <span
+                            id="overlay-merchant-days"></span></div>
+                    <div><strong><i class="fas fa-map-marker-alt"></i> Address:</strong> <span
+                            id="overlay-merchant-address"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 UTeM Night Market. All rights reserved.</p>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <!-- Initialize Swiper -->
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+    <!-- Custom JavaScript for dynamic content and overlay -->
+    <script>
+        // --- Custom Modal Function to replace alert() ---
+        function showCustomModal(title, message, isError = false, callback = null) {
+            const modalBackdrop = document.getElementById('customModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+            const modalContent = modalBackdrop.querySelector('.custom-modal-content');
+
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            if (isError) {
+                modalContent.classList.add('error-modal');
+            } else {
+                modalContent.classList.remove('error-modal');
+            }
+
+            modalBackdrop.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+
+            // Ensure previous listeners are removed to prevent multiple firings
+            const oldConfirmBtn = modalConfirmBtn;
+            const newConfirmBtn = oldConfirmBtn.cloneNode(true);
+            oldConfirmBtn.parentNode.replaceChild(newConfirmBtn, oldConfirmBtn);
+
+            newConfirmBtn.addEventListener('click', () => {
+                modalBackdrop.classList.remove('active');
+                document.body.style.overflow = ''; // Re-enable scrolling
+                if (callback) {
+                    callback();
+                }
+            });
+
+            // Allow clicking outside the modal to close it (if no specific action needed)
+            modalBackdrop.addEventListener('click', function (e) {
+                if (e.target === modalBackdrop) {
+                    modalBackdrop.classList.remove('active');
+                    document.body.style.overflow = '';
+                    if (callback) { // Still trigger callback even if closed by backdrop click
+                        callback();
+                    }
+                }
+            }, { once: true }); // Use { once: true } to prevent multiple listeners
+        }
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- DOM Elements ---
+            const merchantListContainer = document.getElementById(
+                "merchant-list-container"
+            );
+            const loadingSpinner = document.getElementById("loading-spinner");
+            const overlayBackdrop = document.getElementById("merchant-detail-overlay");
+            const overlayCloseBtn = overlayBackdrop.querySelector(".overlay-close-btn");
+            const overlayMerchantImage = document.getElementById(
+                "overlay-merchant-image"
+            );
+            const overlayMerchantName = document.getElementById("overlay-merchant-name");
+            const overlayMerchantDescription = document.getElementById(
+                "overlay-merchant-description"
+            );
+            const overlayMerchantHours = document.getElementById(
+                "overlay-merchant-hours"
+            );
+            const overlayMerchantDays = document.getElementById("overlay-merchant-days");
+            const overlayMerchantAddress = document.getElementById(
+                "overlay-merchant-address"
+            );
+            const stallSearchInput = document.getElementById("stall-search-input");
+
+            // New Sidebar DOM Elements
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileSidebar = document.getElementById('profileSidebar');
+            const sidebarCloseBtn = profileSidebar.querySelector('.sidebar-close-btn');
+            const sidebarOverlayBackdrop = document.getElementById('sidebarOverlayBackdrop');
+            const goToProfileBtn = document.getElementById('goToProfileBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+
+            // --- Configuration Variables ---
+            const API_BASE_URL = "../backend/api.php"; // Path to your PHP API
+            const PAGE_LIMIT = 9; // Number of stalls to load per request
+            let currentOffset = 0; // Current offset for pagination
+            let isLoading = false; // Flag to prevent multiple simultaneous API calls
+            let allMerchantsLoaded = false; // Flag to indicate if all merchants from DB are loaded
+            let cachedMerchants = []; // Cache for all fetched merchants to filter later
+            let currentSearchTerm = ""; // Stores the current search term
+
+            // Function to sanitize text for display (prevents XSS, truncates long descriptions)
+            function sanitizeText(text) {
+                if (!text) return "";
+                const div = document.createElement("div");
+                div.innerText = text;
+                return div.innerHTML; // Returns HTML-safe string
+            }
+
+            // Function to truncate text (e.g., for description preview on cards)
+            function truncateText(text, maxLength) {
+                if (!text) return "";
+                if (text.length > maxLength) {
+                    return text.substring(0, maxLength - 3) + "...";
+                }
+                return text;
+            }
+
+            /**
+             * Creates and appends a merchant card to the container.
+             * @param {Object} merchant - The merchant data object.
+             */
+            function createMerchantCard(merchant) {
+                const stallCard = document.createElement("div");
+                stallCard.classList.add("stall-card");
+                stallCard.dataset.stallId = merchant.merchant_id;
+                stallCard.dataset.storeName = sanitizeText(merchant.store_name);
+                stallCard.dataset.description = sanitizeText(merchant.description);
+                stallCard.dataset.imageUrl = merchant.image_url;
+                stallCard.dataset.openingTime = merchant.opening_time;
+                stallCard.dataset.closingTime = merchant.closing_time;
+                stallCard.dataset.dayOfWeek = merchant.day_of_week;
+                stallCard.dataset.addressLine = sanitizeText(merchant.address_line);
+                stallCard.dataset.city = sanitizeText(merchant.city);
+                stallCard.dataset.state = sanitizeText(merchant.state);
+                stallCard.dataset.postalCode = sanitizeText(merchant.postal_code);
+
+                // Use backend-provided image_url directly
+                let imageUrl = merchant.image_url && merchant.image_url !== ""
+                    ? (merchant.image_url.startsWith("http") ? merchant.image_url : "../Assets/" + merchant.image_url)
+                    : "https://placehold.co/285x155/E0E0E0/333333?text=No+Image";
+
+                stallCard.innerHTML = `
+        <div class="stall-card-image-wrapper">
+            <img src="${sanitizeText(imageUrl)}" alt="${sanitizeText(merchant.store_name)} Image"
+                onerror="this.onerror=null;this.src='https://placehold.co/285x155/E0E0E0/333333?text=No+Image';">
+        </div>
+        <div class="stall-card-content">
+            <h2>${sanitizeText(merchant.store_name)}</h2>
+            <p>${truncateText(sanitizeText(merchant.description), 100)}</p>
+        </div>
+    `;
+                merchantListContainer.appendChild(stallCard);
+            }
+
+
+
+            /**
+             * Fetches merchant data from the backend API.
+             * @param {number} offset - The starting point for fetching data.
+             * @param {number} limit - The maximum number of records to fetch.
+             * @param {string} searchTerm - Optional search term to filter results.
+             */
+            async function fetchMerchants(offset, limit, searchTerm = "") {
+                if (isLoading || (allMerchantsLoaded && searchTerm === "")) {
+                    // Prevent duplicate calls or calls after all data is loaded (for initial scroll)
+                    return;
+                }
+
+                isLoading = true;
+                loadingSpinner.style.display = "block"; // Show spinner
+
+                try {
+                    const url = `${API_BASE_URL}?offset=${offset}&limit=${limit}&search=${encodeURIComponent(
+                        searchTerm
+                    )}`;
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json(); // Assuming API returns an array of merchants directly
+
+                    // Check if data is an array before processing
+                    if (!Array.isArray(data)) {
+                        throw new Error('API response is not an array.');
+                    }
+
+                    if (data.length === 0 && searchTerm === "") {
+                        allMerchantsLoaded = true;
+                        loadingSpinner.textContent = "No more stalls to load.";
+                        return;
+                    }
+
+                    // If it's a new search or initial load, clear previous cards
+                    if (offset === 0) { // If offset is 0, it's a fresh load or new search
+                        merchantListContainer.innerHTML = ""; // Clear existing cards
+                        cachedMerchants = []; // Clear cached merchants
+                        allMerchantsLoaded = false; // Reset loaded flag for new search
+                    }
+
+                    // Cache all fetched merchants for filtering
+                    cachedMerchants = cachedMerchants.concat(data);
+
+                    // Render only the newly fetched data
+                    data.forEach((merchant, index) => {
+                        createMerchantCard(merchant);
+                        // Apply staggered animation delay
+                        const delay = (index % limit) * 100; // Small delay for each card in the fetched batch
+                        merchantListContainer.lastChild.style.animationDelay = `${delay}ms`;
+                        merchantListContainer.lastChild.style.animationFillMode = "backwards"; // Ensure start state is applied
+                    });
+
+                    currentOffset += data.length; // Update offset for next fetch
+
+                    if (data.length < limit) {
+                        allMerchantsLoaded = true; // Mark as all loaded if less than limit was returned
+                    }
+                } catch (error) {
+                    console.error("Error fetching merchants:", error);
+                    loadingSpinner.textContent = "Failed to load stalls. Please try again.";
+                    // Potentially add a retry button
+                } finally {
+                    isLoading = false;
+                    if (allMerchantsLoaded && currentSearchTerm === "") {
+                        loadingSpinner.textContent = "No more stalls to load.";
+                    } else if (currentSearchTerm !== "" && merchantListContainer.children.length === 0) {
+                        loadingSpinner.textContent = "No matching stalls found for your search.";
+                    } else if (allMerchantsLoaded) {
+                        loadingSpinner.textContent = "No more stalls to load."; // Ensure final state for general load
+                    } else {
+                        loadingSpinner.style.display = "none"; // Hide spinner if more data is expected or search results exist
+                    }
+                }
+            }
+
+            function filterMerchants() {
+                const searchTerm = stallSearchInput.value.toLowerCase().trim();
+                currentSearchTerm = searchTerm; // Update the global search term
+
+                // If search term is empty, reload the initial data
+                if (searchTerm === "") {
+                    merchantListContainer.innerHTML = ""; // Clear existing cards
+                    currentOffset = 0; // Reset offset
+                    allMerchantsLoaded = false; // Reset loaded flag
+                    fetchMerchants(currentOffset, PAGE_LIMIT, ""); // Fetch initial set of all merchants
+                    return;
+                }
+
+                merchantListContainer.innerHTML = ""; // Clear existing cards for a new search
+                currentOffset = 0; // Reset offset for search
+                allMerchantsLoaded = false; // Reset loaded flag for search
+                fetchMerchants(currentOffset, PAGE_LIMIT, searchTerm);
+            }
+
+            // --- Event Listeners ---
+
+            // Infinite scroll logic
+            window.addEventListener("scroll", () => {
+                // Check if user is near the bottom of the page
+                if (
+                    window.innerHeight + window.scrollY >=
+                    document.body.offsetHeight - 500 && // 500px from bottom
+                    !isLoading &&
+                    !allMerchantsLoaded &&
+                    currentSearchTerm === "" // Only infinite scroll for general browsing, not active search
+                ) {
+                    fetchMerchants(currentOffset, PAGE_LIMIT);
+                }
+            });
+
+            // Search input with debounce to limit API calls
+            let searchTimeout;
+            stallSearchInput.addEventListener("input", () => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    filterMerchants();
+                }, 500); // Debounce for 500ms
+            });
+
+            // Event listener for opening merchant detail overlay
+            merchantListContainer.addEventListener("click", (event) => {
+                const stallCard = event.target.closest(".stall-card");
+                if (stallCard) {
+                    // Check if it's the specific "Add to Cart" button (if you had one here)
+                    const isAddToCartButton = event.target.closest(".add-to-cart-button");
+
+                    if (isAddToCartButton) {
+                        // Handle add to cart logic here if necessary
+                        console.log("Add to cart clicked for:", stallCard.dataset.storeName);
+                        // Prevent the card click from also triggering the overlay/redirection
+                        return;
+                    }
+
+                    // If not the add to cart button, proceed with overlay/redirection
+                    const merchantId = stallCard.dataset.stallId; // Get the stall ID
+                    if (merchantId) {
+                        // Redirect to food-menu.html with stallId as a query parameter
+                        window.location.href = `Customer/food-menu.html?stallId=${merchantId}`; // Adjusted path
+                    } else {
+                        // If no merchantId, show overlay (or handle missing data)
+                        const merchant = {
+                            merchant_id: stallCard.dataset.stallId,
+                            store_name: stallCard.dataset.storeName,
+                            description: stallCard.dataset.description,
+                            image_url: stallCard.dataset.imageUrl,
+                            opening_time: stallCard.dataset.openingTime,
+                            closing_time: stallCard.dataset.closingTime,
+                            day_of_week: stallCard.dataset.dayOfWeek,
+                            address_line: stallCard.dataset.addressLine,
+                            city: stallCard.dataset.city,
+                            state: stallCard.dataset.state,
+                            postal_code: stallCard.dataset.postalCode,
+                        };
+                        displayMerchantDetails(merchant);
+                    }
+                }
+            });
+
+
+            // Event listener for closing merchant detail overlay
+            overlayCloseBtn.addEventListener("click", () => {
+                overlayBackdrop.classList.remove("active");
+                document.body.style.overflow = ""; // Re-enable scrolling
+            });
+
+            overlayBackdrop.addEventListener("click", (event) => {
+                // Close overlay if backdrop is clicked (but not the card itself)
+                if (event.target === overlayBackdrop) {
+                    overlayBackdrop.classList.remove("active");
+                    document.body.style.overflow = "";
+                }
+            });
+
+            /**
+             * Populates and displays the merchant detail overlay.
+             * @param {Object} merchant
+             */
+            function displayMerchantDetails(merchant) {
+                // Adjust image URL for overlay if it's a relative path
+                let displayImageUrl = merchant.image_url;
+                if (displayImageUrl && !displayImageUrl.startsWith("http")) {
+                    displayImageUrl = "../Assets/" + displayImageUrl; // Adjusted path
+                } else if (!displayImageUrl) {
+                    displayImageUrl = "https://placehold.co/600x400/E0E0E0/333333?text=No+Image"; // Placeholder for overlay
+                }
+
+                overlayMerchantImage.src = displayImageUrl;
+                overlayMerchantImage.alt = sanitizeText(merchant.store_name) + " Image";
+                overlayMerchantName.textContent = sanitizeText(merchant.store_name);
+                overlayMerchantDescription.textContent = sanitizeText(merchant.description);
+                overlayMerchantHours.textContent = `${merchant.opening_time} - ${merchant.closing_time}`;
+                overlayMerchantDays.textContent = sanitizeText(merchant.day_of_week);
+                overlayMerchantAddress.textContent = `${sanitizeText(merchant.address_line)}, ${sanitizeText(merchant.city)}, ${sanitizeText(merchant.state)} ${sanitizeText(merchant.postal_code)}`;
+
+                overlayBackdrop.classList.add("active");
+                document.body.style.overflow = "hidden"; // Prevent scrolling of main page
+            }
+
+            // Initial fetch of merchants when the page loads
+            fetchMerchants(currentOffset, PAGE_LIMIT);
+
+            // User authentication check and redirection (now using custom modal)
+            const userId = sessionStorage.getItem('user_id');
+            const userName = sessionStorage.getItem('user_name');
+            const userEmail = sessionStorage.getItem('user_email');
+            const userRole = sessionStorage.getItem('user_role');
+
+            if (userId && userName && userEmail && userRole) {
+                console.log(`User logged in: ${userName} (${userEmail}) - Role: ${userRole}`);
+            } else {
+                // If not logged in, redirect to login page using custom modal
+                showCustomModal('Not Logged In', 'You are not logged in. Redirecting to login page.', true, () => {
+                    window.location.href = 'login.html'; // Assuming login.html is in the same directory
+                });
+            }
+
+            // --- New Sidebar Functionality ---
+
+            // Open sidebar
+            profileBtn.addEventListener('click', () => {
+                profileSidebar.classList.add('active');
+                sidebarOverlayBackdrop.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent main page scrolling
+            });
+
+            // Close sidebar
+            sidebarCloseBtn.addEventListener('click', () => {
+                profileSidebar.classList.remove('active');
+                sidebarOverlayBackdrop.classList.remove('active');
+                document.body.style.overflow = ''; // Re-enable main page scrolling
+            });
+
+            // Close sidebar when clicking outside (on the overlay backdrop)
+            sidebarOverlayBackdrop.addEventListener('click', () => {
+                profileSidebar.classList.remove('active');
+                sidebarOverlayBackdrop.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            // "Go to Profile" button logic
+            goToProfileBtn.addEventListener('click', () => {
+                const role = sessionStorage.getItem('user_role');
+                const currentUserId = sessionStorage.getItem('user_id'); // Get user_id from session storage
+                console.log('Attempting to go to profile. User ID:', currentUserId, 'Role:', role); // Log for debugging
+
+                // Close sidebar first
+                profileSidebar.classList.remove('active');
+                sidebarOverlayBackdrop.classList.remove('active');
+                document.body.style.overflow = '';
+
+                if (role === 'customer') {
+                    // Check if user_id exists before redirecting
+                    if (currentUserId) {
+                        window.location.href = 'Customer/customerprofile.php'; // Correct path. PHP file fetches user_id from session.
+                    } else {
+                        showCustomModal('Session Error', 'User ID not found in session storage. Please log in again.', true, () => {
+                            window.location.href = 'login.html'; // Redirect to login if session ID is missing
+                        });
+                    }
+                } else if (role === 'rider') {
+                    if (currentUserId) {
+                        window.location.href = 'Rider/index.php'; // Correct path. PHP file fetches user_id from session.
+                    } else {
+                        showCustomModal('Session Error', 'User ID not found in session storage. Please log in again.', true, () => {
+                            window.location.href = 'login.html'; // Redirect to login if session ID is missing
+                        });
+                    }
+                }
+                else if (role === 'merchant') {
+                    if (currentUserId) {
+                        window.location.href = 'Merchant/profile.php'; // Correct path. PHP file fetches user_id from session.
+                    } else {
+                        showCustomModal('Session Error', 'User ID not found in session storage. Please log in again.', true, () => {
+                            window.location.href = 'login.html'; // Redirect to login if session ID is missing
+                        });
+                    }
+                }
+                else if (role === 'admin') {
+                    if (currentUserId) {
+                        window.location.href = 'Admin/dashboard.php'; // Correct path. PHP file fetches user_id from session.
+                    } else {
+                        showCustomModal('Session Error', 'User ID not found in session storage. Please log in again.', true, () => {
+                            window.location.href = 'login.html'; // Redirect to login if session ID is missing
+                        });
+                    }
+                }
+                else {
+                    showCustomModal('Unknown Role', 'Your role is not recognized. Cannot access profile.', true);
+                }
+            });
+            // "Log Out" button logic
+            logoutBtn.addEventListener('click', async () => {
+                // Close sidebar first
+                profileSidebar.classList.remove('active');
+                sidebarOverlayBackdrop.classList.remove('active');
+                document.body.style.overflow = '';
+
+                const userId = sessionStorage.getItem('user_id');
+                const role = sessionStorage.getItem('role');
+
+                try {
+                    // If rider, first mark them as offline
+                    if (role === 'rider' && userId) {
+                        await fetch('../backend/mark_rider_offline.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ user_id: userId })
+                        });
+                    }
+
+                    // Then perform logout
+                    const response = await fetch('../backend/logout.php', { method: 'POST' });
+                    const result = await response.json();
+
+                    if (result.success) {
+                        sessionStorage.clear();
+                        showCustomModal('Logged Out', result.message, false, () => {
+                            window.location.href = 'index.html';
+                        });
+                    } else {
+                        showCustomModal('Logout Failed', result.message || 'An error occurred during logout.', true, () => {
+                            sessionStorage.clear();
+                            window.location.href = 'index.html';
+                        });
+                    }
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    sessionStorage.clear();
+                    showCustomModal('Network Error', 'Could not connect to logout service. Please try again.', true, () => {
+                        window.location.href = 'index.html';
+                    });
+                }
+            });
+
+        });
+
+    </script>
+</body>
+
+</html>

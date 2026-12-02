@@ -1,0 +1,587 @@
+/* Base styles */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f2f5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* --- SIDEBAR STYLES --- */
+.sidebar {
+  width: 256px; /* w-64 */
+  background-color: #ffffff; /* bg-white */
+  padding: 16px; /* p-4 */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-lg */
+  display: flex;
+  flex-direction: column;
+  border-top-right-radius: 8px; /* rounded-r-lg */
+  border-bottom-right-radius: 8px; /* rounded-r-lg */
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-header {
+  margin-bottom: 20px; /* mb-8 */
+  padding-bottom: 16px; /* pb-4 */
+  border-bottom: 1px solid #e5e7eb; /* border-b border-gray-200 */
+}
+
+/* --- SIDEBAR STYLES --- */
+/* ... existing sidebar styles ... */
+
+.sidebar-header .logo-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px; /* mb-2 */
+}
+
+/* MODIFIED: This is the rule you need to change! */
+.sidebar-header .logo {
+  /* Original values were 40px, 40px */
+  width: 200px; /* Let width adjust proportionally */
+  height: 40px; /* Adjust this value to your desired size (e.g., 60px, 80px, 100px) */
+  margin-right: 12px; /* mr-3 */
+  border-radius: 9999px; /* rounded-full - if you want it circular, otherwise remove */
+}
+
+.sidebar-header .rider-page-text {
+  font-size: 0.75rem; /* text-xs */
+  color: #6b7280; /* text-gray-500 */
+}
+
+/* ... rest of your style.css ... */
+
+.sidebar-nav {
+  flex: 1; /* flex-1 */
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin-bottom: 12px; /* Manual spacing for list items */
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 12px; /* p-3 */
+  border-radius: 8px; /* rounded-lg */
+  color: #4b5563; /* text-gray-700 */
+  /* ENHANCED: Added box-shadow and border-color to transition for smooth active state */
+  transition-property: background-color, color, box-shadow, border-color;
+  transition-duration: 0.3s; /* transition-colors */
+  font-weight: 500; /* Medium font weight for nav links */
+  text-decoration: none;
+  border-left: 4px solid transparent; /* Prepare for active border */
+}
+
+.sidebar-nav a i {
+  margin-right: 12px; /* mr-3 */
+  transition: color 0.3s ease; /* Ensure icon color transitions */
+}
+
+.sidebar-nav a:hover {
+  background-color: #f3f4f6; /* hover:bg-gray-100 */
+  color: #3b82f6; /* A slightly bolder blue on hover for text */
+  border-left-color: #93c5fd; /* Light blue border on hover */
+}
+
+/* --- ACTIVE NAVIGATION LINK (CONSOLIDATED & ENHANCED) --- */
+/* This is the styling for the active sidebar link. */
+.sidebar-nav a.active-link {
+  background-color: #e0e7ff; /* bg-indigo-100 */
+  color: #4f46e5; /* text-indigo-700 */
+  font-weight: 600; /* font-semibold */
+  border-left: 4px solid #4f46e5; /* Stronger border matching text color */
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* subtle shadow for depth */
+  position: relative;
+}
+
+/* Make the icon match the active link color */
+.sidebar-nav a.active-link i {
+  color: #4f46e5; /* Make the icon the same color as the active text */
+}
+
+/* --- MAIN CONTENT AREA STYLES --- */
+/* Consolidated .main-content from all previous instances */
+.main-content {
+  flex: 1; /* flex-1 */
+  background-color: #f0f2f5; /* Using the body's background for consistency unless a different one is needed */
+  padding: 32px; /* p-8 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- HEADER STYLES --- */
+/* Consolidated .main-header and .header. Assuming .main-header is the primary class name. */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff; /* bg-white */
+  padding: 16px; /* p-4 */
+  border-radius: 12px; /* rounded-xl */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  margin-bottom: 32px; /* mb-8 */
+}
+
+/* Common styles for header left section (title group) */
+.main-header .title-group,
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* space-x-4 */
+}
+
+/* Common styles for header title */
+.main-header h2,
+.header-title {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 600; /* font-semibold */
+  color: #1f2937; /* text-gray-800 */
+  margin: 0; /* Reset default margin */
+}
+
+.main-header .welcome-text {
+  color: #4b5563; /* text-gray-600 */
+  font-size: 0.875rem; /* text-sm */
+  display: none; /* hidden */
+}
+
+@media (min-width: 768px) {
+  /* md:block */
+  .main-header .welcome-text {
+    display: block;
+  }
+}
+
+/* Common styles for header right section (actions/buttons) */
+.main-header .actions,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* space-x-4 */
+}
+
+/* --- STATUS TOGGLE BUTTON AND TEXT --- */
+/* These styles are for the circular online/offline button. */
+.status-toggle-btn {
+  width: 40px; /* Fixed width for the circle button */
+  height: 40px; /* Fixed height for the circle button */
+  border-radius: 9999px; /* Make it perfectly circular */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0; /* Ensure no extra padding */
+}
+
+.status-toggle-btn.online {
+  background-color: #10b981; /* Green-500 */
+}
+
+.status-toggle-btn.offline {
+  background-color: #ef4444; /* Red-500 */
+}
+
+.status-text {
+  font-weight: 500; /* Medium font weight */
+  margin-right: 8px; /* Space between text and button */
+  transition: color 0.3s ease;
+  font-size: 0.875rem; /* text-sm */
+  margin-left: auto; /* ml-auto */
+}
+
+.status-text.online {
+  color: #10b981; /* Green-500 */
+}
+
+.status-text.offline {
+  color: #ef4444; /* Red-500 */
+}
+
+/* --- CUSTOM TOGGLE SWITCH (FOR INPUT-BASED SLIDER) --- */
+/* This is distinct from .status-toggle-btn. */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  margin-right: 5px; /* Small gap between toggle and "Online" text */
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc; /* Default grey for off */
+  transition: 0.4s;
+  border-radius: 22px; /* Applied 'round' here directly */
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%; /* Applied 'round' here directly */
+}
+
+input:checked + .toggle-slider {
+  background-color: #10b981; /* Green for online, matches your .status-text.online */
+}
+
+input:focus + .toggle-slider {
+  box-shadow: 0 0 1px #10b981;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(18px);
+}
+
+/* --- HEADER ACTION BUTTONS --- */
+/* Consolidated .icon-buttons-group, .icon-button, .header-action-buttons, and .header-action-button.
+   Assuming `header-action-button` is the consistent class for these circular buttons. */
+.header-action-buttons {
+  display: flex;
+  gap: 8px; /* space-x-2 */
+}
+
+.header-action-button {
+  width: 32px; /* w-8 */
+  height: 32px; /* h-8 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e5e7eb; /* bg-gray-200 */
+  border-radius: 9999px; /* rounded-full */
+  color: #4b5563; /* text-gray-600 */
+  transition: background-color 0.2s ease; /* transition-colors */
+  cursor: pointer;
+  border: none;
+}
+
+.header-action-button:hover {
+  background-color: #d1d5db; /* hover:bg-gray-300 */
+}
+
+.header-action-button svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* --- DASHBOARD CARDS SECTION --- */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: 1fr; /* grid-cols-1 */
+  gap: 24px; /* gap-6 */
+  margin-bottom: 32px; /* mb-8 */
+}
+
+@media (min-width: 768px) {
+  /* md:grid-cols-3 */
+  .dashboard-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background-color: #1f2937; /* bg-gray-800 */
+  color: #ffffff; /* text-white */
+  padding: 24px; /* p-6 */
+  border-radius: 12px; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px; /* mb-2 */
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #6366f1;
+}
+
+.card-icon {
+  color: #9ca3af; /* text-gray-400 */
+}
+
+.card-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 12px 0 0 0;
+  color: #ffffff;
+}
+
+.card-value.earnings-value {
+  /* Specific style for the earnings value, if needed */
+  font-size: 2.2rem; /* Ensure it's prominent */
+  font-weight: 700; /* Bold for emphasis */
+  color: #01ffaa; /* Green-500 for earnings */
+}
+
+.card-description {
+  font-size: 0.875rem; /* text-sm */
+  color: #9ca3af; /* text-gray-400 */
+  margin-top: 8px; /* mt-2 */
+  display: flex;
+  align-items: center;
+}
+
+.card-description i {
+  margin-right: 4px; /* mr-1 */
+}
+
+.card-description .text-green {
+  color: #4ade80; /* text-green-400 */
+}
+
+.card-description .text-red {
+  color: #f87171; /* text-red-400 */
+}
+
+/* --- MAP SECTION --- */
+.map-section {
+  flex: 1; /* flex-1 */
+  background-color: #ffffff; /* bg-white */
+  border-radius: 12px; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+  padding: 24px; /* p-6 */
+  display: flex;
+  flex-direction: column;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background-color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  font-size: 1.25rem;
+  border-radius: 8px; /* rounded-lg */
+  flex: 1; /* flex-1 */
+  position: relative; /* important for map elements */
+}
+
+.offline-warning {
+  margin-top: 16px; /* mt-4 */
+  text-align: center;
+  background-color: rgba(55, 65, 81, 0.9); /* bg-gray-700 bg-opacity-90 */
+  padding-top: 12px; /* py-3 */
+  padding-bottom: 12px; /* py-3 */
+  color: #ffffff; /* text-white */
+  font-weight: 600; /* font-semibold */
+  border-bottom-left-radius: 8px; /* rounded-b-lg */
+  border-bottom-right-radius: 8px; /* rounded-b-lg */
+}
+
+/* --- UTILITY CLASS --- */
+.hidden {
+  display: none !important;
+}
+
+/* --- RECENT DELIVERIES SECTION --- */
+.recent-deliveries-section {
+  margin-top: 32px; /* mt-8 */
+  padding: 24px; /* p-6 */
+  background-color: #ffffff; /* bg-white */
+  border-radius: 12px; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+}
+
+.recent-deliveries-section h3 {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 600; /* font-semibold */
+  margin-bottom: 16px; /* mb-4 */
+  color: #1f2937; /* text-gray-800 */
+}
+
+.delivery-item {
+  display: flex;
+  align-items: center;
+  padding: 12px; /* p-3 */
+  background-color: #f9fafb; /* bg-gray-50 */
+  border-radius: 8px; /* rounded-lg */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  margin-bottom: 16px; /* Added for space-y equivalent */
+}
+
+.delivery-item:last-child {
+  margin-bottom: 0; /* No margin on the last item */
+}
+
+.delivery-item i {
+  color: #3b82f6; /* text-blue-500 */
+  margin-right: 12px; /* mr-3 */
+}
+
+.delivery-item .delivery-details p {
+  margin: 0; /* Reset default paragraph margins */
+}
+
+.delivery-item .delivery-details .order-id {
+  font-weight: 500; /* font-medium */
+  color: #1f2937; /* text-gray-800 */
+}
+
+.delivery-item .delivery-details .location {
+  font-size: 0.875rem; /* text-sm */
+  color: #4b5563; /* text-gray-600 */
+}
+
+.delivery-item .delivery-details .time-ago {
+  font-size: 0.75rem; /* text-xs */
+  color: #6b7280; /* text-gray-500 */
+}
+
+/* --- DELIVERY CARDS SECTION (for availabledeliveries page, etc.) --- */
+.delivery-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* gap-6 */
+}
+
+.delivery-card {
+  background-color: #ffffff; /* bg-white */
+  border-radius: 12px; /* rounded-xl */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+  padding: 24px; /* p-6 */
+}
+
+.delivery-card-title {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 600; /* font-semibold */
+  color: #111827; /* text-gray-900 */
+  margin-bottom: 8px; /* mb-2 */
+}
+
+.delivery-card p {
+  font-size: 0.875rem; /* text-sm */
+  color: #374151; /* text-gray-700 */
+  margin-bottom: 4px; /* mb-1 */
+}
+
+.delivery-card p:last-of-type {
+  margin-bottom: 16px; /* mb-4 */
+}
+
+.no-orders-message {
+  text-align: center;
+  color: #4b5563; /* text-gray-600 */
+  font-weight: 500; /* font-medium */
+  padding-top: 32px; /* py-8 */
+  padding-bottom: 32px;
+}
+
+/* --- DELIVERY HISTORY SECTION STYLES --- */
+.delivery-history-section {
+  padding: 0; /* Typically handled by .main-content padding for the overall section container */
+  background-color: #ffffff; /* bg-white */
+  border-radius: 8px; /* Slightly less rounded than your usual cards for this list look */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for the whole list container */
+  overflow: hidden; /* Ensures child borders and shadows are clipped nicely */
+}
+
+.delivery-history-item {
+  padding: 18px 20px; /* Adjust padding to match image */
+  border-bottom: 1px solid #e5e7eb; /* Matches your border-gray-200 */
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Small gap between ID, details, and status */
+  background-color: #ffffff; /* Ensure white background for each item */
+}
+
+.delivery-history-item:last-child {
+  border-bottom: none; /* Remove border from the last item */
+}
+
+.delivery-history-id {
+  font-weight: 600; /* font-semibold, similar to your h2 */
+  color: #1f2937; /* text-gray-800 */
+  font-size: 1rem; /* Adjust slightly for this context */
+}
+
+.delivery-history-details {
+  color: #4b5563; /* text-gray-600, similar to your welcome text */
+  font-size: 0.875rem; /* text-sm */
+}
+
+.delivery-history-status {
+  font-weight: 500; /* font-medium */
+  font-size: 0.75rem; /* text-xs */
+  padding: 4px 10px; /* Adjusted padding for status badge */
+  border-radius: 9999px; /* rounded-full for pill shape */
+  display: inline-block; /* Essential for background to wrap text */
+  margin-top: 5px; /* Small gap from details */
+}
+
+.delivery-history-status.status-completed {
+  color: #10b981; /* Green-500 from your palette */
+  background-color: #d1fae5; /* A lighter green for background (similar to bg-green-100) */
+}
+
+.delivery-history-status.status-cancelled {
+  color: #ef4444; /* Red-500 from your palette */
+  background-color: #fee2e2; /* A lighter red for background (similar to bg-red-100) */
+}

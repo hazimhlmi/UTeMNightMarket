@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Register</title>
+    <!-- Link to the merchant registration specific CSS file -->
+    <link rel="stylesheet" href="style-merchant-register.css">
+    <!-- Google Fonts links - consistent with other pages -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Universal reset and default font for consistency */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        /* Body styling to center content and set text color */
+        body {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 0 10px;
+            color: white;
+            /* Default text color for the form */
+        }
+
+        /* CSS Variables for consistent color palette */
+        :root {
+            --red-main: #da1212;
+            --red-low: #ff3f3fb8;
+            --blue-main: #11468f;
+            --blue-low: #306abd;
+            --black: #000000;
+            --grey: #454343;
+            --white: #fff;
+            --off-white: #f5f5f5;
+        }
+
+        /* Background image using a pseudo-element for depth */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("../../Assets/images/hero-section.jpg"), #000;
+            /* Uses the same background image */
+            background-position: center;
+            background-size: cover;
+            z-index: -1;
+            /* Pushes the background behind other content */
+        }
+
+        /* Logo positioning and styling - identical to other pages */
+        .logo {
+            position: absolute;
+            top: 50px;
+            left: 60px;
+            width: 190px;
+            height: 65px;
+            border-radius: 8px;
+            background-color: var(--white);
+            overflow: hidden;
+            padding-top: 10px;
+        }
+
+        /* Wrapper for the form content, with blur effect */
+        .wrapper {
+            width: 490px;
+            /* Consistent width */
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #ffffff80;
+            /* Semi-transparent white border */
+            backdrop-filter: blur(18px);
+            /* Frosted glass effect */
+        }
+
+        /* Form layout using flexbox for a column arrangement */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Heading style for "Become a Merchant" */
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* Styling for the tagline span */
+        span {
+            margin-bottom: 15px;
+        }
+
+        /* Container for input fields, with relative positioning for labels */
+        .input-field {
+            position: relative;
+            border-bottom: 2px solid #ccc;
+            /* Underline effect */
+            margin: 15px 0;
+        }
+
+        /* Styling for floating labels */
+        .input-field label {
+            position: absolute;
+            color: #fff;
+            top: 50%;
+            left: 0%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+            /* Allows clicks to pass through to input */
+            transition: 0.15s ease;
+            /* Smooth transition for label movement */
+        }
+
+        /* Styling for input elements */
+        .input-field input {
+            width: 100%;
+            height: 40px;
+            /* Ensures consistent input field height */
+            color: #fff;
+            background: transparent;
+            border: none;
+            outline: none;
+            /* Removes default focus outline */
+            font-size: 16px;
+            padding: 12px 0 8px 0;
+            /* Adjusted padding for better label-text clearance */
+        }
+
+        /* Floating label animation when input is focused or has content */
+        .input-field input:focus~label,
+        .input-field input:not(:placeholder-shown)~label {
+            font-size: 0.8rem;
+            top: -5px;
+            /* Moves it above the top edge of the input-field div */
+            transform: translateY(-100%);
+            /* Ensures it moves further up relative to its new position */
+        }
+
+        /* Styling for the "Terms & Conditions" checkbox section */
+        .terms {
+            display: flex;
+            align-items: center;
+            margin: 25px 0 35px 0;
+            /* Adjust margin as needed */
+            color: #fff;
+        }
+
+        .terms label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            /* Indicate it's clickable */
+        }
+
+        .terms label p {
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Styling for the checkbox itself */
+        #merchantTerms {
+            accent-color: #fff;
+            /* Changes the checkbox color */
+        }
+
+        /* Link styling within the wrapper (e.g., Terms & Conditions link) */
+        .wrapper a {
+            color: #efefef;
+            /* Light grey color for links */
+            text-decoration: underline;
+            font-size: 0.8rem;
+        }
+
+        /* Button styling for "Register" */
+        button {
+            background: #fff;
+            color: #000;
+            font-weight: 600;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 16px;
+            border: 2px solid transparent;
+            /* Transparent border for hover effect */
+            transition: 0.3s ease;
+            /* Smooth transition for button states */
+        }
+
+        button:hover {
+            background: transparent;
+            /* Background becomes transparent on hover */
+            color: #fff;
+            border: 2px solid #fff;
+            /* White border appears on hover */
+        }
+
+        /* Styling for the "Already have an account?" link */
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            color: #fff;
+        }
+
+        /* Ensure the link inside login-link div is styled similarly to other links in wrapper */
+        .login-link a {
+            color: #efefef;
+            text-decoration: underline;
+            font-size: 0.8rem;
+        }
+
+        /* Style for messages */
+        #message {
+            color: yellow;
+            /* Default for messages, change to red for errors, green for success */
+            margin-top: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            min-height: 20px;
+            /* Reserve space to prevent layout shifts */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo section - identical to other pages -->
+    <div class="logo">
+        <a href="../index.html"><img src="../../Assets/icons/Logo.svg" alt="logo" width="200px"></a>
+    </div>
+
+    <!-- Wrapper for the merchant registration form -->
+    <div class="wrapper">
+        <form id="registerMerchantForm">
+            <h2>Become a Merchant</h2>
+            <span>Sign up to offer your products at UTeM Night Market!</span>
+
+            <!-- Message display area -->
+            <div id="message"></div>
+
+            <!-- Input field for Email -->
+            <div class="input-field">
+                <input type="email" id="merchantEmail" required placeholder="">
+                <label for="merchantEmail">Enter your email</label>
+            </div>
+
+            <!-- Input field for Password -->
+            <div class="input-field">
+                <input type="password" id="merchantPassword" required placeholder="">
+                <label for="merchantPassword">Enter your password</label>
+            </div>
+
+            <!-- Input field for Confirm Password -->
+            <div class="input-field">
+                <input type="password" id="confirmMerchantPassword" required placeholder="">
+                <label for="confirmMerchantPassword">Confirm your password</label>
+            </div>
+
+            <!-- Terms and Conditions checkbox -->
+            <div class="terms">
+                <label for="merchantTerms">
+                    <input type="checkbox" id="merchantTerms" required>
+                    <p>I agree to the <a href="merchant-terms-and-conditions.html">Merchant Terms &
+                            Conditions</a></p>
+                </label>
+            </div>
+
+            <!-- Register button -->
+            <button type="submit">Register and Continue</button>
+
+            <!-- Link to merchant login page (if applicable, otherwise standard login) -->
+            <div class="login-link">
+                <p>Already have a merchant account?
+                    <a href="../login.html">Log In</a>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const registerMerchantForm = document.getElementById('registerMerchantForm');
+            const merchantEmailInput = document.getElementById('merchantEmail');
+            const merchantPasswordInput = document.getElementById('merchantPassword');
+            const confirmMerchantPasswordInput = document.getElementById('confirmMerchantPassword');
+            const merchantTermsCheckbox = document.getElementById('merchantTerms');
+            const messageDiv = document.getElementById('message');
+
+            registerMerchantForm.addEventListener('submit', async function (event) {
+                event.preventDefault(); // Prevent default form submission
+
+                const email = merchantEmailInput.value.trim();
+                const password = merchantPasswordInput.value;
+                const confirmPassword = confirmMerchantPasswordInput.value;
+                const termsAccepted = merchantTermsCheckbox.checked;
+
+                // Clear previous messages
+                messageDiv.textContent = '';
+                messageDiv.style.color = 'yellow'; // Default color
+
+                // --- Client-side Validation ---
+                if (!email || !password || !confirmPassword) {
+                    messageDiv.textContent = 'Please fill in all fields.';
+                    messageDiv.style.color = 'red';
+                    return;
+                }
+
+                if (password.length < 6) {
+                    messageDiv.textContent = 'Password must be at least 6 characters long.';
+                    messageDiv.style.color = 'red';
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    messageDiv.textContent = 'Passwords do not match.';
+                    messageDiv.style.color = 'red';
+                    return;
+                }
+
+                if (!termsAccepted) {
+                    messageDiv.textContent = 'You must agree to the Merchant Terms & Conditions.';
+                    messageDiv.style.color = 'red';
+                    return;
+                }
+
+                // --- Send data to backend ---
+                try {
+                    // Path from Frontend/Merchant/register.html to backend/merchant_register.php
+                    const response = await fetch('../../backend/merchant_register.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) { // Check response.ok for 2xx status codes
+                        messageDiv.textContent = result.message;
+                        messageDiv.style.color = 'lightgreen';
+
+                        // Store user_id (which is also merchant_id for newly registered merchant) and role in sessionStorage
+                        sessionStorage.setItem('user_id', result.user_id);
+                        sessionStorage.setItem('user_role', 'merchant'); // Explicitly set role
+
+                        // Redirect to merchant-info.html after a short delay
+                        // Assuming merchant-info.html is in the SAME 'Merchant' directory
+                        setTimeout(() => {
+                            window.location.href = 'merchant-info.html';
+                        }, 1500);
+
+                    } else {
+                        // Handle non-2xx responses (e.g., 400, 409, 500)
+                        messageDiv.textContent = result.message || `Registration failed with status: ${response.status}. Please try again.`;
+                        messageDiv.style.color = 'red';
+                    }
+                } catch (error) {
+                    console.error('Error during merchant registration:', error);
+                    messageDiv.textContent = 'An unexpected network error occurred. Please check your server and connection.';
+                    messageDiv.style.color = 'red';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

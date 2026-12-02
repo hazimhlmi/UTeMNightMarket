@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed!</title>
+
+    <!-- Google Fonts for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        xintegrity="sha512-Bz52/wzB/iRk9o1x5M5r8S/e2zJ2r1g9gHq/g3+Dq3O4i6v0xK/B6d8C/xJ/y0sQ3u2Q0w7O6uQ0vR/aA9g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Define your custom CSS variables for consistent theming */
+        :root {
+            --background-color: #f8f9fa;
+            /* Light gray background */
+            --text-primary: #343a40;
+            /* Dark gray text */
+            --text-secondary: #6c757d;
+            /* Medium gray text */
+            --card-background: #ffffff;
+            /* White card background */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            /* Subtle shadow */
+            --border-light: #e0e0e0;
+            /* Light gray border */
+            --blue-main: #007bff;
+            /* Primary blue for accents */
+            --blue-low: #0056b3;
+            /* Darker blue for hover */
+            --red-main: #dc3545;
+            /* Red for destructive actions */
+            --red-low: #c82333;
+            /* Darker red on hover */
+            --black: #000000;
+            /* Black for totals */
+            --off-white: #f8f9fa;
+            /* Off-white for input backgrounds */
+            --neutral-dark: #6c757d;
+            /* For grey buttons/text */
+            --white: #ffffff;
+            /* White text for hover states */
+
+            /* Custom colors for status icons/text */
+            --green-success: #28a745;
+            --yellow-pending: #ffc107;
+            --red-error: #dc3545;
+
+            /* New custom colors for modal buttons */
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: var(--background-color);
+        }
+
+        /* Navbar styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--card-background);
+            box-shadow: 0 2px 4px var(--shadow-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-logo img {
+            height: 30px;
+        }
+
+        /* Specific styles for the order confirmation page content */
+        .order-confirmation-content {
+            flex-grow: 1;
+            padding: 80px 20px 40px 20px;
+            background-color: var(--background-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .confirmation-card {
+            background-color: var(--card-background);
+            box-shadow: 0 4px 8px var(--shadow-color);
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            border-radius: 10px;
+        }
+
+        .confirmation-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            /* Colors set by JS using CSS variables */
+        }
+
+        .confirmation-card h1 {
+            font-size: 2.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .confirmation-card p {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .confirmation-card strong {
+            color: var(--blue-main);
+        }
+
+        /* Action Buttons */
+        .confirmation-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .back-to-menu-button {
+            background-color: var(--blue-main);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .back-to-menu-button:hover {
+            background-color: var(--blue-low);
+        }
+
+        .track-order-button {
+            background-color: transparent;
+            color: var(--blue-main);
+            border: 1px solid var(--blue-main);
+            border-radius: 8px;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            width: 100%;
+        }
+
+        .track-order-button:hover {
+            background-color: var(--blue-main);
+            color: var(--white);
+        }
+
+        /* Responsive adjustments for confirmation page */
+        @media (max-width: 600px) {
+            .confirmation-card {
+                padding: 30px;
+                gap: 15px;
+            }
+
+            .confirmation-card h1 {
+                font-size: 1.8em;
+            }
+
+            .confirmation-card p {
+                font-size: 1em;
+            }
+
+            .confirmation-icon {
+                font-size: 3em;
+            }
+        }
+
+        /* Custom Message Box Styles */
+        .custom-message-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .custom-message-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            font-family: "Inter", sans-serif;
+            color: var(--text-primary);
+            max-width: 90%;
+            width: 400px;
+        }
+
+        .custom-message-box h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+            color: var(--text-primary);
+        }
+
+        .custom-message-box p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .custom-message-box i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .custom-message-box button {
+            background-color: var(--blue-main);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 1em;
+            transition: background-color 0.2s ease;
+        }
+
+        .custom-message-box button:hover {
+            background-color: var(--blue-low);
+        }
+
+        /* Custom CSS FOR MODAL BUTTONS */
+        .custom-message-box .confirm-yes-btn {
+            background-color: var(--blue-500);
+            color: white;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            margin-right: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .custom-message-box .confirm-yes-btn:hover {
+            background-color: var(--blue-600);
+        }
+
+        .custom-message-box .confirm-no-btn {
+            background-color: var(--gray-500);
+            color: white;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .custom-message-box .confirm-no-btn:hover {
+            background-color: var(--gray-600);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="home">
+        <div class="navbar-logo">
+            <!-- Clicking on the logo will navigate to the main dashboard -->
+            <a href="../main-dashboard.html">
+                <img src="../../Assets/icons/Logo.svg" width="200" height="30" alt="UTeM Night Market Logo">
+            </a>
+        </div>
+        <!-- Removed nav-buttons div as per request to remove top buttons -->
+    </nav>
+
+    <main class="order-confirmation-content">
+        <div class="confirmation-card">
+            <i class="fas fa-check-circle confirmation-icon" id="statusIcon"></i>
+            <h1 id="confirmationTitle">Loading Order...</h1>
+            <p id="confirmationMessage">Fetching your order details. Please wait.</p>
+            <p>Order ID: <strong id="confirmedOrderId">#Loading...</strong></p>
+            <p>Total Price: <span id="totalPriceDisplay">RM0.00</span></p>
+
+            <div class="confirmation-actions">
+                <button class="back-to-menu-button" onclick="goToPreviousPage()">
+                    Continue Shopping
+                </button>
+                <button class="track-order-button" id="trackOrderButton">
+                    Track My Order
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 UTeM Night Market. All rights reserved.</p>
+    </footer>
+
+    <!-- Removed Profile Sidebar and its related HTML elements entirely -->
+
+    <script>
+        // Global variable to hold the current order data
+        let currentOrderData = null;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            // Get references to main order display elements
+            const confirmedOrderId = document.getElementById("confirmedOrderId");
+            const confirmationTitle = document.getElementById("confirmationTitle");
+            const confirmationMessage = document.getElementById("confirmationMessage");
+            const statusIcon = document.getElementById("statusIcon");
+            const totalPriceDisplay = document.getElementById("totalPriceDisplay");
+
+            // Action buttons
+            const trackOrderButton = document.getElementById("trackOrderButton");
+
+            // --- Order Confirmation Page Specific Logic ---
+            // 1. Get order_id from URL query parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderIdFromUrl = urlParams.get('order_id');
+
+            if (orderIdFromUrl) {
+                // If order_id is in URL, fetch order details from backend
+                try {
+                    // Ensure the path to get-order-details.php is correct
+                    const response = await fetch(`../../backend/get_order_details.php?order_id=${orderIdFromUrl}`);
+                    const data = await response.json();
+
+                    if (response.ok && data.success && data.order) {
+                        currentOrderData = data.order;
+                        console.log("Order data fetched from backend:", currentOrderData);
+                        updateOrderDisplay(currentOrderData);
+                        // Clear localStorage 'currentOrder' as it has been successfully fetched from backend
+                        localStorage.removeItem('currentOrder');
+                    } else {
+                        console.error("Failed to fetch order details from backend:", data.error || 'Unknown error');
+                        // Fallback to localStorage if backend fetch fails or order not found
+                        const storedOrder = JSON.parse(localStorage.getItem('currentOrder'));
+                        if (storedOrder && (storedOrder.order_id === parseInt(orderIdFromUrl) || storedOrder.orderId === orderIdFromUrl)) {
+                            currentOrderData = storedOrder;
+                            console.log("Falling back to localStorage:", currentOrderData);
+                            updateOrderDisplay(currentOrderData);
+                            // Also clear localStorage 'currentOrder' if it was used as fallback
+                            localStorage.removeItem('currentOrder');
+                        } else {
+                            displayOrderNotFound();
+                        }
+                    }
+                } catch (error) {
+                    console.error("Network error fetching order details:", error);
+                    // Fallback to localStorage if network error
+                    const storedOrder = JSON.parse(localStorage.getItem('currentOrder'));
+                    if (storedOrder && (storedOrder.order_id === parseInt(orderIdFromUrl) || storedOrder.orderId === orderIdFromUrl)) {
+                        currentOrderData = storedOrder;
+                        console.log("Falling back to localStorage due to network error:", currentOrderData);
+                        updateOrderDisplay(currentOrderData);
+                        // Also clear localStorage 'currentOrder' if it was used as fallback
+                        localStorage.removeItem('currentOrder');
+                    } else {
+                        displayOrderNotFound();
+                    }
+                }
+            } else {
+                // If no order_id in URL, try to load from localStorage (e.g., direct visit after COD)
+                currentOrderData = JSON.parse(localStorage.getItem('currentOrder'));
+                if (currentOrderData) {
+                    console.log("Loading order data from localStorage:", currentOrderData);
+                    updateOrderDisplay(currentOrderData);
+                    // Clear localStorage 'currentOrder' after displaying
+                    localStorage.removeItem('currentOrder');
+                } else {
+                    displayOrderNotFound();
+                }
+            }
+
+            /**
+             * Populates the page with the retrieved order data.
+             * @param {object} order - The order data object.
+             */
+            function updateOrderDisplay(order) {
+                confirmedOrderId.textContent = `#${order.order_id || order.orderId}`; // Handle both keys for compatibility
+                totalPriceDisplay.textContent = `RM${(order.total_price || 0).toFixed(2)}`;
+
+                // Update title and icon based on status
+                // Simplified status messages for a more concise display
+                const currentStatus = (order.order_status || order.status || '').toLowerCase(); // Normalize status
+                if (currentStatus === 'paid') {
+                    confirmationTitle.textContent = "Payment Confirmed!";
+                    confirmationMessage.textContent = "Your order has been successfully processed.";
+                    statusIcon.className = "fas fa-check-circle confirmation-icon";
+                    statusIcon.style.color = "var(--green-success)";
+                } else if (currentStatus === 'placed (cod)' || currentStatus === 'pending') {
+                    confirmationTitle.textContent = "Order Placed Successfully!";
+                    confirmationMessage.textContent = "Your order has been placed.";
+                    statusIcon.className = "fas fa-check-circle confirmation-icon";
+                    statusIcon.style.color = "var(--green-success)";
+                } else if (currentStatus === 'payment initiated') {
+                    confirmationTitle.textContent = "Payment Initiated!";
+                    confirmationMessage.textContent = "Your payment process has begun. We will confirm your order once payment is received.";
+                    statusIcon.className = "fas fa-hourglass-half confirmation-icon";
+                    statusIcon.style.color = "var(--yellow-pending)";
+                } else if (currentStatus.includes('failed') || currentStatus.includes('cancelled')) {
+                    confirmationTitle.textContent = "Order Failed/Cancelled!";
+                    confirmationMessage.textContent = "There was an issue with your order. Please try again or contact support.";
+                    statusIcon.className = "fas fa-times-circle confirmation-icon";
+                    statusIcon.style.color = "var(--red-error)";
+                } else {
+                    confirmationTitle.textContent = "Order Status: " + (order.order_status || order.status || 'Unknown');
+                    confirmationMessage.textContent = "Thank you for your purchase. Your order status is being updated.";
+                    statusIcon.className = "fas fa-info-circle confirmation-icon";
+                    statusIcon.style.color = "var(--blue-main)";
+                }
+
+                // Ensure track order button is enabled/disabled correctly
+                if (order.order_id || order.orderId) {
+                    trackOrderButton.disabled = false;
+                } else {
+                    trackOrderButton.disabled = true;
+                }
+            }
+
+            /**
+             * Displays a "Order Details Not Found" state on the page.
+             */
+            function displayOrderNotFound() {
+                confirmedOrderId.textContent = "#ORDERNOTFOUND";
+                confirmationTitle.textContent = "Order Details Not Found";
+                confirmationMessage.textContent = "We could not retrieve your order details. Please ensure the Order ID is correct or contact support.";
+                statusIcon.className = "fas fa-times-circle confirmation-icon";
+                statusIcon.style.color = "var(--red-error)";
+                totalPriceDisplay.textContent = "N/A";
+                trackOrderButton.disabled = true; // Disable track button
+            }
+
+            // Redirect to tracking page, passing the order_id
+            trackOrderButton.addEventListener('click', () => {
+                if (currentOrderData && (currentOrderData.order_id || currentOrderData.orderId)) {
+                    const orderIdToTrack = currentOrderData.order_id || currentOrderData.orderId;
+                    // Ensure the path to your order tracking page is correct
+                    window.location.href = `order-tracking.html?order_id=${orderIdToTrack}`;
+                } else {
+                    showCustomMessage("Cannot track order: Order ID is missing.", 'red');
+                }
+            });
+
+            /**
+             * Helper function to show custom messages (replaces native alert()).
+             * @param {string} message - The message to display.
+             * @param {string} type - 'lightgreen' for success, 'red' for error, 'blue' for info.
+             * @param {function} [callback=null] - Optional callback function to execute after message disappears.
+             */
+            function showCustomMessage(message, type, callback = null) {
+                const existingOverlay = document.querySelector('.custom-message-overlay');
+                if (existingOverlay) existingOverlay.remove();
+
+                const overlay = document.createElement('div');
+                overlay.classList.add('custom-message-overlay');
+
+                const messageBox = document.createElement('div');
+                messageBox.classList.add('custom-message-box');
+
+                let iconClass;
+                let title;
+                let textColor;
+                let autoCloseTime = 2000;
+
+                if (type === 'lightgreen') {
+                    iconClass = 'fa-check-circle';
+                    title = 'Success!';
+                    textColor = 'var(--green-success)';
+                    autoCloseTime = 3000;
+                } else if (type === 'red') {
+                    iconClass = 'fa-times-circle';
+                    title = 'Error!';
+                    textColor = 'var(--red-error)';
+                    autoCloseTime = 5000;
+                } else {
+                    iconClass = 'fa-info-circle';
+                    title = 'Info';
+                    textColor = 'var(--blue-main)';
+                    autoCloseTime = 3000;
+                }
+
+                messageBox.innerHTML = `
+                    <h3>${title}</h3>
+                    <i class="fas ${iconClass}" style="color: ${textColor};"></i>
+                    <p style="color: var(--text-primary);">${message}</p>
+                `;
+                overlay.appendChild(messageBox);
+                document.body.appendChild(overlay);
+
+                setTimeout(() => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                    if (callback) callback();
+                }, autoCloseTime);
+            }
+
+            /**
+             * Helper function to show custom confirmation (replaces native confirm()).
+             * @param {string} message - The confirmation message.
+             * @param {function} onConfirm - Callback to execute if user confirms.
+             * @param {function} onCancel - Callback to execute if user cancels.
+             */
+            function showCustomConfirm(message, onConfirm, onCancel) {
+                const existingOverlay = document.querySelector('.custom-message-overlay');
+                if (existingOverlay) existingOverlay.remove();
+
+                const overlay = document.createElement('div');
+                overlay.classList.add('custom-message-overlay');
+
+                const confirmBox = document.createElement('div');
+                confirmBox.classList.add('custom-message-box');
+                confirmBox.innerHTML = `
+                    <h3>Confirm Action</h3>
+                    <p>${message}</p>
+                    <div class="mt-4">
+                        <button id="confirmYes" class="confirm-yes-btn">Yes</button>
+                        <button id="confirmNo" class="confirm-no-btn">No</button>
+                    </div>
+                `;
+                overlay.appendChild(confirmBox);
+                document.body.appendChild(overlay);
+
+                document.getElementById('confirmYes').addEventListener('click', () => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                    onConfirm();
+                });
+                document.getElementById('confirmNo').addEventListener('click', () => {
+                    if (document.body.contains(overlay)) {
+                        document.body.removeChild(overlay);
+                    }
+                    onCancel();
+                });
+            }
+        }); // End DOMContentLoaded
+
+        /**
+         * Function to navigate back one page in browser history.
+         * Used for "Continue Shopping" button.
+         */
+        function goToPreviousPage() {
+            localStorage.removeItem("foodMenuCart"); // Clear the active shopping cart
+            window.location.href = '../main-dashboard.html';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <!-- <link rel="stylesheet" href="style-login.css"> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        body {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 0 10px;
+            color: white;
+        }
+
+        :root {
+            --red-main: #da1212;
+            --red-low: #ff3f3fb8;
+            --blue-main: #11468f;
+            --blue-low: #306abd;
+            --black: #000000;
+            --grey: #454343;
+            --white: #fff;
+            --off-white: #f5f5f5;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("../Assets/images/hero-section.jpg"), #000;
+            background-position: center;
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .logo {
+            position: absolute;
+            top: 50px;
+            left: 60px;
+            width: 190px;
+            height: 65px;
+            border-radius: 8px;
+            background-color: var(--white);
+            overflow: hidden;
+            padding-top: 10px;
+        }
+
+        .wrapper {
+            width: 490px;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #ffffff80;
+            backdrop-filter: blur(18px);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        span {
+            margin-bottom: 15px;
+        }
+
+        .input-field {
+            position: relative;
+            border-bottom: 2px solid #ccc;
+            margin: 15px 0;
+        }
+
+        .input-field label {
+            position: absolute;
+            color: #fff;
+            top: 50%;
+            left: 0%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            pointer-events: none;
+            transition: 0.15s ease;
+        }
+
+        .input-field input {
+            width: 100%;
+            height: 40%;
+            color: #fff;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .input-field input:focus~label,
+        .input-field input:valid~label {
+            font-size: 0.8rem;
+            top: 10px;
+            transform: translateY(-200%);
+        }
+
+        .forgot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 25px 0 35px 0;
+            color: #fff;
+        }
+
+        #remember {
+            accent-color: #fff;
+        }
+
+        .forgot label {
+            display: flex;
+            align-items: center;
+        }
+
+        .forgot label p {
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+
+        .wrapper a {
+            color: #efefef;
+            text-decoration: underline;
+            font-size: 0.8rem;
+        }
+
+        button {
+            background: #fff;
+            color: #000;
+            font-weight: 600;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 16px;
+            border: 2px solid transparent;
+            transition: 0.3 ease;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 30px;
+            color: #fff;
+        }
+
+        /* Style for messages */
+        #message {
+            color: yellow;
+            /* Default for messages, change to red for errors, green for success */
+            margin-top: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            min-height: 20px;
+            /* Reserve space to prevent layout shifts */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="logo">
+        <a href="index.html"><img src="../Assets/icons/Logo.svg" alt="logo" width="200px"></a>
+    </div>
+    <div class="wrapper">
+        <form id="loginForm">
+            <h2>Welcome Back</h2>
+            <span>Login to your Account</span>
+
+            <!-- Message display area -->
+            <div id="message"></div>
+
+            <div class="input-field">
+                <input type="email" id="email" required>
+                <label for="email">Enter your email</label>
+            </div>
+            <div class="input-field">
+                <input type="password" id="password" required>
+                <label for="password">Enter your password</label>
+            </div>
+            <div class="forgot">
+                <label for="remember">
+                    <input type="checkbox" id="remember">
+                    <p>Remember me</p>
+                </label>
+                <a href="forgot-password.html">Forgot Password?</a>
+            </div>
+            <button type="submit">Log In</button>
+            <div class="register">
+                <p>Don't have an account?
+                    <a href="Customer/register.html">Register</a>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function (event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+
+            // Clear previous messages
+            messageDiv.textContent = '';
+            messageDiv.style.color = 'yellow'; // Default color
+
+            // --- Client-side Validation ---
+            if (!email || !password) {
+                messageDiv.textContent = 'Please enter both email and password.';
+                messageDiv.style.color = 'red';
+                return;
+            }
+
+            // --- Send data to backend ---
+            try {
+                const response = await fetch('../backend/login.php', { // Adjust path if necessary
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email, // Assuming 'email' variable is available from form input
+                        password: password // Assuming 'password' variable is available from form input
+                    })
+                });
+
+                const result = await response.json();
+                console.log("Login API response:", result); // Log the full response for debugging
+
+                if (result.success) {
+                    messageDiv.textContent = result.message;
+                    messageDiv.style.color = 'lightgreen';
+
+                    // Store user info in localStorage for persistent login
+                    // Using localStorage instead of sessionStorage for consistency with checkout.html
+                    sessionStorage.setItem('user_id', result.user_id);
+                    sessionStorage.setItem('user_name', result.name);
+                    sessionStorage.setItem('user_email', result.email);
+                    sessionStorage.setItem('user_role', result.role); // Store user's role
+
+                    // IMPORTANT: If user is a 'customer', store user_id as customer_id for checkout page
+                    if (result.role === 'customer') {
+                        sessionStorage.setItem('customer_id', result.user_id);
+                        console.log("Customer ID stored:", result.user_id);
+                    } else {
+                        // For other roles (merchant, rider), ensure customer_id is not present or cleared
+                        // This prevents accidental use of a non-customer ID as a customer ID.
+                        sessionStorage.removeItem('customer_id');
+                    }
+
+                    // Redirect to dashboard based on role or a default
+                    let redirectUrl = 'main-dashboard.html'; // Default redirect
+                    if (result.redirect) {
+                        redirectUrl = result.redirect; // Use backend-provided redirect if available
+                    } else if (result.role === 'customer') {
+                        redirectUrl = 'main-dashboard.html'; // Example path for customer dashboard
+                    } else if (result.role === 'merchant') {
+                        redirectUrl = 'Merchant/profile.php'; // Example path for merchant dashboard
+                    } else if (result.role === 'rider') {
+                        redirectUrl = 'Rider/riderprofile.php'; // Example path for rider dashboard
+                    }
+                    console.log("Redirecting to:", redirectUrl);
+
+
+                    window.location.href = redirectUrl; // Redirect to the appropriate dashboard
+
+
+                } else {
+                    messageDiv.textContent = result.message || 'Login failed. Please check your credentials.';
+                    messageDiv.style.color = 'red';
+                    console.error("Login failed:", result.message);
+                }
+            } catch (error) {
+                console.error('Error during login:', error);
+                messageDiv.textContent = 'An unexpected error occurred. Please try again later.';
+                messageDiv.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+
+</html>
